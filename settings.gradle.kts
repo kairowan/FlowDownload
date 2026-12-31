@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "FlowDownload"
 include(":flowdownload")
+include(":flowdownload-compose", ":sample")

@@ -1,0 +1,4 @@
+/gradlew text eol=lf
+/gradlew.bat text eol=crlf
+# Kotlin ABI dumps end with a generated separator after the final declaration.
+**/api/*.api text eol=lf whitespace=-blank-at-eof
