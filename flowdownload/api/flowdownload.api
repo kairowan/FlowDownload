@@ -1,0 +1,2011 @@
+public final class com/kairowan/flowdownload/CreatedComponents {
+	public fun <init> (Lcom/kairowan/flowdownload/download/data/local/DownloadDatabase;Lcom/kairowan/flowdownload/download/data/DownloadStore;Lcom/kairowan/flowdownload/download/network/HttpDownloadEngine;Lcom/kairowan/flowdownload/download/model/Clock;Lcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/data/local/DownloadDatabase;
+	public final fun component2 ()Lcom/kairowan/flowdownload/download/data/DownloadStore;
+	public final fun component3 ()Lcom/kairowan/flowdownload/download/network/HttpDownloadEngine;
+	public final fun component4 ()Lcom/kairowan/flowdownload/download/model/Clock;
+	public final fun component5 ()Lcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;
+	public final fun copy (Lcom/kairowan/flowdownload/download/data/local/DownloadDatabase;Lcom/kairowan/flowdownload/download/data/DownloadStore;Lcom/kairowan/flowdownload/download/network/HttpDownloadEngine;Lcom/kairowan/flowdownload/download/model/Clock;Lcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;)Lcom/kairowan/flowdownload/CreatedComponents;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/CreatedComponents;Lcom/kairowan/flowdownload/download/data/local/DownloadDatabase;Lcom/kairowan/flowdownload/download/data/DownloadStore;Lcom/kairowan/flowdownload/download/network/HttpDownloadEngine;Lcom/kairowan/flowdownload/download/model/Clock;Lcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;ILjava/lang/Object;)Lcom/kairowan/flowdownload/CreatedComponents;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClock ()Lcom/kairowan/flowdownload/download/model/Clock;
+	public final fun getDatabase ()Lcom/kairowan/flowdownload/download/data/local/DownloadDatabase;
+	public final fun getDestinationAccess ()Lcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;
+	public final fun getEngine ()Lcom/kairowan/flowdownload/download/network/HttpDownloadEngine;
+	public final fun getStore ()Lcom/kairowan/flowdownload/download/data/DownloadStore;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/DefaultFlowDownloadHttpComponentFactory : com/kairowan/flowdownload/FlowDownloadHttpComponentFactory {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/DefaultFlowDownloadHttpComponentFactory;
+	public fun createOkHttpClient (Lcom/kairowan/flowdownload/FlowDownloadConfig;Lokhttp3/OkHttpClient$Builder;)Lokhttp3/OkHttpClient;
+	public fun createRetrofit (Lcom/kairowan/flowdownload/FlowDownloadConfig;Lokhttp3/OkHttpClient;Lretrofit2/Retrofit$Builder;)Lretrofit2/Retrofit;
+}
+
+public final class com/kairowan/flowdownload/DefaultFlowDownloadNotificationRenderer : com/kairowan/flowdownload/FlowDownloadNotificationRenderer {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/DefaultFlowDownloadNotificationRenderer;
+	public fun cancelNotification-44qSBzo (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Ljava/lang/String;)V
+	public fun createForegroundInfo (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Landroidx/work/ForegroundInfo;
+	public fun ensureChannel (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;)V
+	public fun showActiveNotification (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+	public fun showTerminalNotification (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+}
+
+public final class com/kairowan/flowdownload/DefaultFlowDownloadUriResolver : com/kairowan/flowdownload/FlowDownloadUriResolver {
+	public static final field AUTHORITY_SUFFIX Ljava/lang/String;
+	public static final field INSTANCE Lcom/kairowan/flowdownload/DefaultFlowDownloadUriResolver;
+	public final fun authority (Landroid/content/Context;)Ljava/lang/String;
+	public fun resolve (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Landroid/net/Uri;
+}
+
+public final class com/kairowan/flowdownload/DownloadHttpStack : java/lang/Enum {
+	public static final field OKHTTP Lcom/kairowan/flowdownload/DownloadHttpStack;
+	public static final field RETROFIT Lcom/kairowan/flowdownload/DownloadHttpStack;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/kairowan/flowdownload/DownloadHttpStack;
+	public static fun values ()[Lcom/kairowan/flowdownload/DownloadHttpStack;
+}
+
+public final class com/kairowan/flowdownload/DownloadOptions {
+	public final fun getConflictPolicy ()Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;
+	public final fun getConstraints ()Lcom/kairowan/flowdownload/download/model/DownloadConstraints;
+	public final fun getExpectedSha256 ()Ljava/lang/String;
+	public final fun getGroup ()Ljava/lang/String;
+	public final fun getLimitBytesPerSecond ()J
+	public final fun getMaxRetries ()I
+	public final fun getMirrorUrls ()Ljava/util/List;
+	public final fun getOverwriteExisting ()Z
+	public final fun getParallelism ()I
+	public final fun getPriority ()I
+	public final fun getStartAtEpochMs ()J
+	public final fun getTag ()Ljava/lang/String;
+	public final fun header (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun setConflictPolicy (Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;)V
+	public final fun setConstraints (Lcom/kairowan/flowdownload/download/model/DownloadConstraints;)V
+	public final fun setExpectedSha256 (Ljava/lang/String;)V
+	public final fun setGroup (Ljava/lang/String;)V
+	public final fun setLimitBytesPerSecond (J)V
+	public final fun setMaxRetries (I)V
+	public final fun setMirrorUrls (Ljava/util/List;)V
+	public final fun setOverwriteExisting (Z)V
+	public final fun setParallelism (I)V
+	public final fun setPriority (I)V
+	public final fun setStartAtEpochMs (J)V
+	public final fun setTag (Ljava/lang/String;)V
+	public final fun unmeteredOnly ()V
+	public final fun wifiOnly ()V
+}
+
+public abstract interface class com/kairowan/flowdownload/DownloadResult {
+}
+
+public final class com/kairowan/flowdownload/DownloadResult$Cancelled : com/kairowan/flowdownload/DownloadResult {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/DownloadResult$Cancelled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/DownloadResult$Failure : com/kairowan/flowdownload/DownloadResult {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadFailure;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public final fun component2 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadFailure;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Lcom/kairowan/flowdownload/DownloadResult$Failure;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/DownloadResult$Failure;Lcom/kairowan/flowdownload/download/model/DownloadFailure;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ILjava/lang/Object;)Lcom/kairowan/flowdownload/DownloadResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/DownloadResult$Removed : com/kairowan/flowdownload/DownloadResult {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/DownloadResult$Removed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/DownloadResult$Success : com/kairowan/flowdownload/DownloadResult {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Lcom/kairowan/flowdownload/DownloadResult$Success;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/DownloadResult$Success;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ILjava/lang/Object;)Lcom/kairowan/flowdownload/DownloadResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/DownloadRuntimeMode : java/lang/Enum {
+	public static final field IN_PROCESS Lcom/kairowan/flowdownload/DownloadRuntimeMode;
+	public static final field WORK_MANAGER Lcom/kairowan/flowdownload/DownloadRuntimeMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/kairowan/flowdownload/DownloadRuntimeMode;
+	public static fun values ()[Lcom/kairowan/flowdownload/DownloadRuntimeMode;
+}
+
+public final class com/kairowan/flowdownload/DownloadShortcutsKt {
+	public static final fun awaitResult (Lcom/kairowan/flowdownload/DownloadTask;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun download (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Landroid/net/Uri;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun download (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/io/File;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun download (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun downloadAndAwait (Lcom/kairowan/flowdownload/FlowDownloadClient;Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun downloadAndAwait (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Landroid/net/Uri;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun downloadAndAwait (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/io/File;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun downloadAndAwait (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun downloadAndAwait$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Landroid/net/Uri;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun downloadAndAwait$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/io/File;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun downloadAndAwait$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun downloadToCache (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun downloadToDownloads (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun downloadToMovies (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun downloadToPictures (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun groupProgress (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class com/kairowan/flowdownload/DownloadTask {
+	public final fun await (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun cancel (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun cancel$default (Lcom/kairowan/flowdownload/DownloadTask;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getEvents ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getId-xqoyjrY ()Ljava/lang/String;
+	public final fun getProgress ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getSnapshots ()Lkotlinx/coroutines/flow/Flow;
+	public final fun pause (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun remove (ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun remove$default (Lcom/kairowan/flowdownload/DownloadTask;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun resume (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun retry (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun snapshot (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun updatePriority (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/DownloadTaskKt {
+	public static final fun download (Lcom/kairowan/flowdownload/FlowDownloadClient;Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun download (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Landroid/net/Uri;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun download (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/io/File;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun download (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun download$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Landroid/net/Uri;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun download$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/io/File;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun download$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun task-JHRhVpQ (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;)Lcom/kairowan/flowdownload/DownloadTask;
+}
+
+public final class com/kairowan/flowdownload/FlowDownload {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/FlowDownload;
+	public final fun clearHttpComponentFactory ()V
+	public final fun clearNotificationRenderer ()V
+	public final fun get (Landroid/content/Context;)Lcom/kairowan/flowdownload/FlowDownloadClient;
+	public final fun getLogger ()Lkotlin/jvm/functions/Function1;
+	public final fun getRefreshUrl ()Lkotlin/jvm/functions/Function2;
+	public final fun initialize (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lcom/kairowan/flowdownload/FlowDownloadHttpComponentFactory;Lcom/kairowan/flowdownload/FlowDownloadNotificationRenderer;)Lcom/kairowan/flowdownload/FlowDownloadClient;
+	public static synthetic fun initialize$default (Lcom/kairowan/flowdownload/FlowDownload;Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lcom/kairowan/flowdownload/FlowDownloadHttpComponentFactory;Lcom/kairowan/flowdownload/FlowDownloadNotificationRenderer;ILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadClient;
+	public final fun installHttpComponentFactory (Lcom/kairowan/flowdownload/FlowDownloadHttpComponentFactory;)V
+	public final fun installNotificationRenderer (Lcom/kairowan/flowdownload/FlowDownloadNotificationRenderer;)V
+	public final fun reset ()V
+	public final fun setLogger (Lkotlin/jvm/functions/Function1;)V
+	public final fun setRefreshUrl (Lkotlin/jvm/functions/Function2;)V
+}
+
+public abstract interface class com/kairowan/flowdownload/FlowDownloadActionExecutionResult {
+	public abstract fun getActionType ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadActionExecutionResult$ActivityStarted : com/kairowan/flowdownload/FlowDownloadActionExecutionResult {
+	public fun <init> (Lcom/kairowan/flowdownload/FlowDownloadActionType;Landroid/content/Intent;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun component2 ()Landroid/content/Intent;
+	public final fun copy (Lcom/kairowan/flowdownload/FlowDownloadActionType;Landroid/content/Intent;)Lcom/kairowan/flowdownload/FlowDownloadActionExecutionResult$ActivityStarted;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/FlowDownloadActionExecutionResult$ActivityStarted;Lcom/kairowan/flowdownload/FlowDownloadActionType;Landroid/content/Intent;ILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadActionExecutionResult$ActivityStarted;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getActionType ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun getIntent ()Landroid/content/Intent;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadActionExecutionResult$CommandDispatched : com/kairowan/flowdownload/FlowDownloadActionExecutionResult {
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/FlowDownloadActionType;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun component2-xqoyjrY ()Ljava/lang/String;
+	public final fun copy-JHRhVpQ (Lcom/kairowan/flowdownload/FlowDownloadActionType;Ljava/lang/String;)Lcom/kairowan/flowdownload/FlowDownloadActionExecutionResult$CommandDispatched;
+	public static synthetic fun copy-JHRhVpQ$default (Lcom/kairowan/flowdownload/FlowDownloadActionExecutionResult$CommandDispatched;Lcom/kairowan/flowdownload/FlowDownloadActionType;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadActionExecutionResult$CommandDispatched;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getActionType ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadActionExecutionResult$Unsupported : com/kairowan/flowdownload/FlowDownloadActionExecutionResult {
+	public fun <init> (Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun component2 ()Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;Ljava/lang/String;)Lcom/kairowan/flowdownload/FlowDownloadActionExecutionResult$Unsupported;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/FlowDownloadActionExecutionResult$Unsupported;Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadActionExecutionResult$Unsupported;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getActionType ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getReason ()Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadActionSupport {
+	public fun <init> (Lcom/kairowan/flowdownload/FlowDownloadActionType;ZZLcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;Landroid/content/Intent;)V
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/FlowDownloadActionType;ZZLcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;Landroid/content/Intent;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+	public final fun component5 ()Landroid/content/Intent;
+	public final fun copy (Lcom/kairowan/flowdownload/FlowDownloadActionType;ZZLcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;Landroid/content/Intent;)Lcom/kairowan/flowdownload/FlowDownloadActionSupport;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/FlowDownloadActionSupport;Lcom/kairowan/flowdownload/FlowDownloadActionType;ZZLcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;Landroid/content/Intent;ILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadActionSupport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActionType ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun getCanExecute ()Z
+	public final fun getIntent ()Landroid/content/Intent;
+	public final fun getRequiresUnknownSourcesPermission ()Z
+	public final fun getUnsupportedReason ()Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadActionType : java/lang/Enum {
+	public static final field CANCEL Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public static final field INSTALL Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public static final field OPEN Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public static final field PAUSE Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public static final field RESUME Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public static final field RETRY Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public static final field SHARE Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun isCommandAction ()Z
+	public final fun isFileAction ()Z
+	public static fun valueOf (Ljava/lang/String;)Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public static fun values ()[Lcom/kairowan/flowdownload/FlowDownloadActionType;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadActionUnsupportedReason : java/lang/Enum {
+	public static final field ACTION_NOT_AVAILABLE Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+	public static final field ACTIVITY_START_FAILED Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+	public static final field COMMAND_EXECUTOR_UNAVAILABLE Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+	public static final field FILE_RESOURCE_UNAVAILABLE Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+	public static final field NO_ACTIVITY_HANDLER Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+	public static final field UNKNOWN_SOURCES_PERMISSION_REQUIRED Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+	public static fun values ()[Lcom/kairowan/flowdownload/FlowDownloadActionUnsupportedReason;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadActions {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/FlowDownloadActions;
+	public final fun availableActionTypes (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ZZ)Ljava/util/List;
+	public static synthetic fun availableActionTypes$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ZZILjava/lang/Object;)Ljava/util/List;
+	public final fun availableControlActions (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Ljava/util/List;
+	public final fun availableFileActions (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ZZ)Ljava/util/List;
+	public static synthetic fun availableFileActions$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ZZILjava/lang/Object;)Ljava/util/List;
+	public final fun canRequestPackageInstalls (Landroid/content/Context;)Z
+	public final fun createCommandActionPendingIntent-Mdh5F04 (Landroid/content/Context;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadConfig;II)Landroid/app/PendingIntent;
+	public static synthetic fun createCommandActionPendingIntent-Mdh5F04$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadConfig;IIILjava/lang/Object;)Landroid/app/PendingIntent;
+	public final fun createFileActionIntent (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;)Landroid/content/Intent;
+	public static synthetic fun createFileActionIntent$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;ILjava/lang/Object;)Landroid/content/Intent;
+	public final fun createFileActionPendingIntent (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;II)Landroid/app/PendingIntent;
+	public static synthetic fun createFileActionPendingIntent$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;IIILjava/lang/Object;)Landroid/app/PendingIntent;
+	public final fun createManageUnknownSourcesIntent (Landroid/content/Context;)Landroid/content/Intent;
+	public final fun createPrimaryFileActionIntent (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;Z)Landroid/content/Intent;
+	public static synthetic fun createPrimaryFileActionIntent$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;ZILjava/lang/Object;)Landroid/content/Intent;
+	public final fun createPrimaryFileActionPendingIntent (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;ZI)Landroid/app/PendingIntent;
+	public static synthetic fun createPrimaryFileActionPendingIntent$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;ZIILjava/lang/Object;)Landroid/app/PendingIntent;
+	public final fun defaultActionIconRes (Lcom/kairowan/flowdownload/FlowDownloadActionType;)I
+	public final fun defaultActionTitle (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadActionType;)Ljava/lang/String;
+	public final fun defaultActionTitle (Lcom/kairowan/flowdownload/FlowDownloadActionType;)Ljava/lang/String;
+	public final fun executeAction (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadClient;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;ZLcom/kairowan/flowdownload/FlowDownloadUriResolver;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun executeAction (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadCommandExecutor;ZLcom/kairowan/flowdownload/FlowDownloadUriResolver;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun executeAction (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;ZLcom/kairowan/flowdownload/FlowDownloadUriResolver;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun executeAction$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadClient;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;ZLcom/kairowan/flowdownload/FlowDownloadUriResolver;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun executeAction$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadCommandExecutor;ZLcom/kairowan/flowdownload/FlowDownloadUriResolver;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun executeAction$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;ZLcom/kairowan/flowdownload/FlowDownloadUriResolver;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun isActionAvailable (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;ZZ)Z
+	public static synthetic fun isActionAvailable$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;ZZILjava/lang/Object;)Z
+	public final fun notificationActionTypes (Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Z)Ljava/util/List;
+	public static synthetic fun notificationActionTypes$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ZILjava/lang/Object;)Ljava/util/List;
+	public final fun primaryFileActionType (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Z)Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public static synthetic fun primaryFileActionType$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ZILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun requiresUnknownSourcesPermission (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadActionType;)Z
+	public final fun resolveActionSupport (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;Z)Lcom/kairowan/flowdownload/FlowDownloadActionSupport;
+	public static synthetic fun resolveActionSupport$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadActionType;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;ZILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadActionSupport;
+	public final fun resolveExecutableActionTypes (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ZZLcom/kairowan/flowdownload/FlowDownloadUriResolver;Z)Ljava/util/List;
+	public static synthetic fun resolveExecutableActionTypes$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ZZLcom/kairowan/flowdownload/FlowDownloadUriResolver;ZILjava/lang/Object;)Ljava/util/List;
+	public final fun resolveMimeType (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;)Ljava/lang/String;
+	public static synthetic fun resolveMimeType$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun resolveNotificationActions (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;Z)Ljava/util/List;
+	public final fun resolveNotificationActions (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;Z)Ljava/util/List;
+	public static synthetic fun resolveNotificationActions$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;ZILjava/lang/Object;)Ljava/util/List;
+	public static synthetic fun resolveNotificationActions$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;ZILjava/lang/Object;)Ljava/util/List;
+	public final fun resolveReadUri (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;)Landroid/net/Uri;
+	public static synthetic fun resolveReadUri$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;ILjava/lang/Object;)Landroid/net/Uri;
+	public final fun resolveTerminalActions (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;ZZ)Ljava/util/List;
+	public static synthetic fun resolveTerminalActions$default (Lcom/kairowan/flowdownload/FlowDownloadActions;Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/FlowDownloadUriResolver;ZZILjava/lang/Object;)Ljava/util/List;
+}
+
+public abstract interface class com/kairowan/flowdownload/FlowDownloadClient : com/kairowan/flowdownload/download/model/DownloadRepository {
+	public abstract fun clearAllRecords (ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun clearAllRecords$default (Lcom/kairowan/flowdownload/FlowDownloadClient;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun clearAllRecordsByGroup (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun clearAllRecordsByGroup$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun clearAllRecordsByTag (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun clearAllRecordsByTag$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun clearExpired (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun clearOrphanedParts (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun clearTerminalRecords (ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun clearTerminalRecords$default (Lcom/kairowan/flowdownload/FlowDownloadClient;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun clearTerminalRecordsByGroup (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun clearTerminalRecordsByGroup$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun clearTerminalRecordsByTag (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun clearTerminalRecordsByTag$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getConfig ()Lcom/kairowan/flowdownload/FlowDownloadConfig;
+	public abstract fun getPage (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getPage$default (Lcom/kairowan/flowdownload/FlowDownloadClient;IILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun remove (Ljava/util/Collection;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun remove$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/util/Collection;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun remove-2USRhLg (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun remove-2USRhLg$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun removeByGroup (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun removeByGroup$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun removeByTag (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun removeByTag$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun restore (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setMaxConcurrentDownloads (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun shutdown ()V
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadClient$DefaultImpls {
+	public static synthetic fun clearAllRecords$default (Lcom/kairowan/flowdownload/FlowDownloadClient;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun clearAllRecordsByGroup$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun clearAllRecordsByTag$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun clearTerminalRecords$default (Lcom/kairowan/flowdownload/FlowDownloadClient;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun clearTerminalRecordsByGroup$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun clearTerminalRecordsByTag$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun getPage$default (Lcom/kairowan/flowdownload/FlowDownloadClient;IILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun remove$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/util/Collection;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun remove-2USRhLg$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun removeByGroup$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun removeByTag$default (Lcom/kairowan/flowdownload/FlowDownloadClient;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadClientCommandExecutor : com/kairowan/flowdownload/FlowDownloadCommandExecutor {
+	public fun <init> (Lcom/kairowan/flowdownload/FlowDownloadClient;)V
+	public fun cancel-XKGsigM (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun pause-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resume-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun retry-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kairowan/flowdownload/FlowDownloadCommandExecutor {
+	public abstract fun cancel-XKGsigM (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun pause-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun resume-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun retry-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadCommandReceiver : android/content/BroadcastReceiver {
+	public static final field Companion Lcom/kairowan/flowdownload/FlowDownloadCommandReceiver$Companion;
+	public fun <init> ()V
+	public fun onReceive (Landroid/content/Context;Landroid/content/Intent;)V
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadCommandReceiver$Companion {
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadComponents {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/FlowDownloadComponents;
+	public final fun create (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lcom/kairowan/flowdownload/download/model/Clock;)Lcom/kairowan/flowdownload/CreatedComponents;
+	public static synthetic fun create$default (Lcom/kairowan/flowdownload/FlowDownloadComponents;Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lcom/kairowan/flowdownload/download/model/Clock;ILjava/lang/Object;)Lcom/kairowan/flowdownload/CreatedComponents;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;IIIJJZZLcom/kairowan/flowdownload/DownloadRuntimeMode;Lcom/kairowan/flowdownload/DownloadHttpStack;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;)V
+	public synthetic fun <init> (Ljava/lang/String;IIIJJZZLcom/kairowan/flowdownload/DownloadRuntimeMode;Lcom/kairowan/flowdownload/DownloadHttpStack;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Lcom/kairowan/flowdownload/DownloadHttpStack;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()J
+	public final fun component6 ()J
+	public final fun component7 ()Z
+	public final fun component8 ()Z
+	public final fun component9 ()Lcom/kairowan/flowdownload/DownloadRuntimeMode;
+	public final fun copy (Ljava/lang/String;IIIJJZZLcom/kairowan/flowdownload/DownloadRuntimeMode;Lcom/kairowan/flowdownload/DownloadHttpStack;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;)Lcom/kairowan/flowdownload/FlowDownloadConfig;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/FlowDownloadConfig;Ljava/lang/String;IIIJJZZLcom/kairowan/flowdownload/DownloadRuntimeMode;Lcom/kairowan/flowdownload/DownloadHttpStack;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;ILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAutoPauseInterruptedDownloads ()Z
+	public final fun getAutoRecoverQueuedDownloads ()Z
+	public final fun getConnectTimeoutMillis ()I
+	public final fun getDatabaseName ()Ljava/lang/String;
+	public final fun getHttpComponentFactoryClassName ()Ljava/lang/String;
+	public final fun getHttpStack ()Lcom/kairowan/flowdownload/DownloadHttpStack;
+	public final fun getMaxConcurrentDownloads ()I
+	public final fun getNotification ()Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;
+	public final fun getProgressThrottleMillis ()J
+	public final fun getReadTimeoutMillis ()I
+	public final fun getRetryBackoffMillis ()J
+	public final fun getRuntimeMode ()Lcom/kairowan/flowdownload/DownloadRuntimeMode;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadHttpComponentFactories {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/FlowDownloadHttpComponentFactories;
+	public final fun clear ()V
+	public final fun install (Lcom/kairowan/flowdownload/FlowDownloadHttpComponentFactory;)V
+	public final fun resolve (Lcom/kairowan/flowdownload/FlowDownloadConfig;)Lcom/kairowan/flowdownload/FlowDownloadHttpComponentFactory;
+}
+
+public abstract interface class com/kairowan/flowdownload/FlowDownloadHttpComponentFactory {
+	public fun createOkHttpClient (Lcom/kairowan/flowdownload/FlowDownloadConfig;Lokhttp3/OkHttpClient$Builder;)Lokhttp3/OkHttpClient;
+	public fun createRetrofit (Lcom/kairowan/flowdownload/FlowDownloadConfig;Lokhttp3/OkHttpClient;Lretrofit2/Retrofit$Builder;)Lretrofit2/Retrofit;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadHttpComponentFactory$DefaultImpls {
+	public static fun createOkHttpClient (Lcom/kairowan/flowdownload/FlowDownloadHttpComponentFactory;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lokhttp3/OkHttpClient$Builder;)Lokhttp3/OkHttpClient;
+	public static fun createRetrofit (Lcom/kairowan/flowdownload/FlowDownloadHttpComponentFactory;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lokhttp3/OkHttpClient;Lretrofit2/Retrofit$Builder;)Lretrofit2/Retrofit;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadMediaStore {
+	public static final field DEFAULT_VOLUME_NAME Ljava/lang/String;
+	public static final field INSTANCE Lcom/kairowan/flowdownload/FlowDownloadMediaStore;
+	public final fun audio-Umjf5n8 (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public static synthetic fun audio-Umjf5n8$default (Lcom/kairowan/flowdownload/FlowDownloadMediaStore;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public final fun createRequest-Op_GYik (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public static synthetic fun createRequest-Op_GYik$default (Lcom/kairowan/flowdownload/FlowDownloadMediaStore;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public final fun createRequests (Landroid/content/Context;Ljava/util/Collection;)Ljava/util/List;
+	public final fun deleteExisting (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+	public static synthetic fun deleteExisting$default (Lcom/kairowan/flowdownload/FlowDownloadMediaStore;Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)I
+	public final fun downloads-Umjf5n8 (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public static synthetic fun downloads-Umjf5n8$default (Lcom/kairowan/flowdownload/FlowDownloadMediaStore;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public final fun findExisting (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun findExisting$default (Lcom/kairowan/flowdownload/FlowDownloadMediaStore;Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun images-Umjf5n8 (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public static synthetic fun images-Umjf5n8$default (Lcom/kairowan/flowdownload/FlowDownloadMediaStore;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public final fun videos-Umjf5n8 (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public static synthetic fun videos-Umjf5n8$default (Lcom/kairowan/flowdownload/FlowDownloadMediaStore;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+}
+
+public abstract class com/kairowan/flowdownload/FlowDownloadMediaStore$Collection : java/lang/Enum {
+	public static final field AUDIO Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;
+	public static final field DOWNLOADS Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;
+	public static final field IMAGES Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;
+	public static final field VIDEOS Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDefaultRelativeDirectory ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;
+	public static fun values ()[Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadMediaStore$RequestSpec {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Lcom/kairowan/flowdownload/download/model/DownloadConstraints;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;
+	public final fun component13 ()Z
+	public final fun component14 ()I
+	public final fun component15 ()I
+	public final fun component16 ()Ljava/lang/String;
+	public final fun component17 ()Ljava/lang/String;
+	public final fun component18-xqoyjrY ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/util/Map;
+	public final fun component9 ()Ljava/util/Map;
+	public final fun copy-Umjf5n8 (Ljava/lang/String;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/FlowDownloadMediaStore$RequestSpec;
+	public static synthetic fun copy-Umjf5n8$default (Lcom/kairowan/flowdownload/FlowDownloadMediaStore$RequestSpec;Ljava/lang/String;Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadMediaStore$RequestSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCollection ()Lcom/kairowan/flowdownload/FlowDownloadMediaStore$Collection;
+	public final fun getConflictPolicy ()Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;
+	public final fun getConstraints ()Lcom/kairowan/flowdownload/download/model/DownloadConstraints;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getExpectedSha256 ()Ljava/lang/String;
+	public final fun getExtras ()Ljava/util/Map;
+	public final fun getGroup ()Ljava/lang/String;
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getId-xqoyjrY ()Ljava/lang/String;
+	public final fun getMaxRetries ()I
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getOverwriteExisting ()Z
+	public final fun getPriority ()I
+	public final fun getRelativePath ()Ljava/lang/String;
+	public final fun getTag ()Ljava/lang/String;
+	public final fun getTempFilePath ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun getVolumeName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadNotificationAction {
+	public fun <init> (Lcom/kairowan/flowdownload/FlowDownloadActionType;Ljava/lang/CharSequence;ILandroid/app/PendingIntent;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun component2 ()Ljava/lang/CharSequence;
+	public final fun component3 ()I
+	public final fun component4 ()Landroid/app/PendingIntent;
+	public final fun copy (Lcom/kairowan/flowdownload/FlowDownloadActionType;Ljava/lang/CharSequence;ILandroid/app/PendingIntent;)Lcom/kairowan/flowdownload/FlowDownloadNotificationAction;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/FlowDownloadNotificationAction;Lcom/kairowan/flowdownload/FlowDownloadActionType;Ljava/lang/CharSequence;ILandroid/app/PendingIntent;ILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadNotificationAction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIconResId ()I
+	public final fun getPendingIntent ()Landroid/app/PendingIntent;
+	public final fun getTitle ()Ljava/lang/CharSequence;
+	public final fun getType ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadNotificationConfig {
+	public fun <init> ()V
+	public fun <init> (ZLjava/lang/String;Ljava/lang/String;ZZZZLjava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/String;Ljava/lang/String;ZZZZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun component7 ()Z
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/String;Ljava/lang/String;ZZZZLjava/lang/String;)Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;ZLjava/lang/String;Ljava/lang/String;ZZZZLjava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChannelId ()Ljava/lang/String;
+	public final fun getChannelName ()Ljava/lang/String;
+	public final fun getEnabled ()Z
+	public final fun getIncludeShareActionInTerminalActions ()Z
+	public final fun getRendererClassName ()Ljava/lang/String;
+	public final fun getShowControlActions ()Z
+	public final fun getShowTerminalActions ()Z
+	public final fun getShowTerminalNotifications ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kairowan/flowdownload/FlowDownloadNotificationRenderer {
+	public abstract fun cancelNotification-44qSBzo (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Ljava/lang/String;)V
+	public abstract fun createForegroundInfo (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Landroidx/work/ForegroundInfo;
+	public fun ensureChannel (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;)V
+	public fun showActiveNotification (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+	public abstract fun showTerminalNotification (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadNotificationRenderer$DefaultImpls {
+	public static fun ensureChannel (Lcom/kairowan/flowdownload/FlowDownloadNotificationRenderer;Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;)V
+	public static fun showActiveNotification (Lcom/kairowan/flowdownload/FlowDownloadNotificationRenderer;Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadNotificationRenderers {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/FlowDownloadNotificationRenderers;
+	public final fun clear ()V
+	public final fun install (Lcom/kairowan/flowdownload/FlowDownloadNotificationRenderer;)V
+	public final fun resolve (Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;)Lcom/kairowan/flowdownload/FlowDownloadNotificationRenderer;
+}
+
+public final class com/kairowan/flowdownload/FlowDownloadResolvedAction {
+	public fun <init> (Lcom/kairowan/flowdownload/FlowDownloadActionType;Landroid/net/Uri;Ljava/lang/String;Landroid/content/Intent;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun component2 ()Landroid/net/Uri;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Landroid/content/Intent;
+	public final fun copy (Lcom/kairowan/flowdownload/FlowDownloadActionType;Landroid/net/Uri;Ljava/lang/String;Landroid/content/Intent;)Lcom/kairowan/flowdownload/FlowDownloadResolvedAction;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/FlowDownloadResolvedAction;Lcom/kairowan/flowdownload/FlowDownloadActionType;Landroid/net/Uri;Ljava/lang/String;Landroid/content/Intent;ILjava/lang/Object;)Lcom/kairowan/flowdownload/FlowDownloadResolvedAction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIntent ()Landroid/content/Intent;
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getType ()Lcom/kairowan/flowdownload/FlowDownloadActionType;
+	public final fun getUri ()Landroid/net/Uri;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kairowan/flowdownload/FlowDownloadUriResolver {
+	public abstract fun resolve (Landroid/content/Context;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Landroid/net/Uri;
+}
+
+public final class com/kairowan/flowdownload/download/data/DefaultDownloadRepository : com/kairowan/flowdownload/FlowDownloadClient {
+	public fun <init> (Lcom/kairowan/flowdownload/download/data/DownloadStore;Lcom/kairowan/flowdownload/download/data/DownloadTaskScheduler;Lkotlinx/coroutines/CoroutineScope;Lcom/kairowan/flowdownload/download/model/Clock;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/download/data/DownloadStore;Lcom/kairowan/flowdownload/download/data/DownloadTaskScheduler;Lkotlinx/coroutines/CoroutineScope;Lcom/kairowan/flowdownload/download/model/Clock;Lcom/kairowan/flowdownload/FlowDownloadConfig;Lcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun cancel-XKGsigM (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun cancelAll (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun cancelByGroup (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun cancelByTag (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearAllRecords (ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearAllRecordsByGroup (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearAllRecordsByTag (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearExpired (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearOrphanedParts (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearTerminalRecords (ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearTerminalRecordsByGroup (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearTerminalRecordsByTag (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun enqueue (Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun enqueue-eaka08s (Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun enqueueDetailed (Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun enqueueDetailed (Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun findByDestination (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun findByUrl (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun get-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getActive (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByDestination (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByUrl (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getConfig ()Lcom/kairowan/flowdownload/FlowDownloadConfig;
+	public fun getPage (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getSummary (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getSummaryByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getSummaryByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getTerminal (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun observe-cV0EIQI (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeActive ()Lkotlinx/coroutines/flow/Flow;
+	public fun observeAll ()Lkotlinx/coroutines/flow/Flow;
+	public fun observeByDestination (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeByGroup (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeByTag (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeByUrl (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeEvents ()Lkotlinx/coroutines/flow/Flow;
+	public fun observeEvents-cV0EIQI (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeSummary ()Lkotlinx/coroutines/flow/Flow;
+	public fun observeSummaryByGroup (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeSummaryByTag (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeTerminal ()Lkotlinx/coroutines/flow/Flow;
+	public fun pause-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun pauseAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun pauseByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun pauseByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove (Ljava/util/Collection;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove-2USRhLg (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun removeByGroup (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun removeByTag (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun restore (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resume-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resumeAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resumeByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resumeByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun retry-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun retryAllFailed (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun retryByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun retryByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun setMaxConcurrentDownloads (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun shutdown ()V
+	public fun updatePriority-XKGsigM (Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/data/DownloadMapper {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/data/DownloadMapper;
+	public final fun entityToPersisted (Lcom/kairowan/flowdownload/download/data/local/DownloadEntity;)Lcom/kairowan/flowdownload/download/model/PersistedDownload;
+	public final fun entityToSnapshot (Lcom/kairowan/flowdownload/download/data/local/DownloadEntity;)Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun persistedToSnapshot (Lcom/kairowan/flowdownload/download/model/PersistedDownload;)Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun progressPercent (JLjava/lang/Long;)Ljava/lang/Integer;
+	public final fun requestToEntity (Lcom/kairowan/flowdownload/download/model/DownloadRequest;J)Lcom/kairowan/flowdownload/download/data/local/DownloadEntity;
+}
+
+public final class com/kairowan/flowdownload/download/data/DownloadPathResolver {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/data/DownloadPathResolver;
+	public final fun canonicalize (Ljava/lang/String;)Ljava/lang/String;
+	public final fun displayNameFor (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun isContentUri (Ljava/lang/String;)Z
+	public final fun tempPathFor (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun tempPathFor$default (Lcom/kairowan/flowdownload/download/data/DownloadPathResolver;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/data/DownloadScheduler : com/kairowan/flowdownload/download/data/DownloadTaskScheduler {
+	public fun <init> (Lcom/kairowan/flowdownload/download/data/DownloadStore;Lkotlinx/coroutines/CoroutineScope;Lcom/kairowan/flowdownload/download/network/HttpDownloadEngine;Lcom/kairowan/flowdownload/download/model/Clock;IJ)V
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/download/data/DownloadStore;Lkotlinx/coroutines/CoroutineScope;Lcom/kairowan/flowdownload/download/network/HttpDownloadEngine;Lcom/kairowan/flowdownload/download/model/Clock;IJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun cancel-XKGsigM (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun pause-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resumePending (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun schedule-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/data/DownloadStatuses {
+	public static final field CANCELLED Ljava/lang/String;
+	public static final field FAILED Ljava/lang/String;
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/data/DownloadStatuses;
+	public static final field PAUSED Ljava/lang/String;
+	public static final field QUEUED Ljava/lang/String;
+	public static final field RETRY_WAITING Ljava/lang/String;
+	public static final field RUNNING Ljava/lang/String;
+	public static final field STARTING Ljava/lang/String;
+	public static final field SUCCESS Ljava/lang/String;
+	public final fun getActiveStatuses ()Ljava/util/List;
+	public final fun getInterruptedStatuses ()Ljava/util/List;
+	public final fun getQueuedStatuses ()Ljava/util/List;
+	public final fun getTerminalStatuses ()Ljava/util/List;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/data/DownloadStore {
+	public abstract fun clearOrphanedParts (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun delete-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun expired (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun findActiveByDestination (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun findPathOwner-kxLtPzo (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun get-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getActive (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByDestination (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByUrl (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getQueued (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getStopRequest-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getTerminal (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun incrementRetryCount-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun insertQueued (Lcom/kairowan/flowdownload/download/model/DownloadRequest;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun markCancelRequested-2USRhLg (Ljava/lang/String;ZJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun markCancelled-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun markFailed-5hWyNDM (Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadFailure;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun markPauseRequested-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun markPaused-ODFuCjM (Ljava/lang/String;JLjava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun markPaused-ODFuCjM$default (Lcom/kairowan/flowdownload/download/data/DownloadStore;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun markQueued-2USRhLg (Ljava/lang/String;JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun markQueued-2USRhLg$default (Lcom/kairowan/flowdownload/download/data/DownloadStore;Ljava/lang/String;JZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun markRetryWaiting-bGo92-4 (Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadFailure;JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun markRunning-w4QPsvA (Ljava/lang/String;JLjava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun markSchedulingFailed-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun markStarting-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun markSuccess-5hWyNDM (Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun nextQueued (ILjava/util/List;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun nextQueued$default (Lcom/kairowan/flowdownload/download/data/DownloadStore;ILjava/util/List;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun observe-cV0EIQI (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeActive ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeAll ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByDestination (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByGroup (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByTag (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByUrl (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeNotifications (J)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeSummary (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun observeSummary$default (Lcom/kairowan/flowdownload/download/data/DownloadStore;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeTerminal ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun page (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun prepareCommit-XKGsigM (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun recoverCommit-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun recoverInterrupted (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun requeueInterrupted-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun summary (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun summary$default (Lcom/kairowan/flowdownload/download/data/DownloadStore;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun transaction (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun updatePriority-2USRhLg (Ljava/lang/String;IJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/data/DownloadStore$DefaultImpls {
+	public static synthetic fun markPaused-ODFuCjM$default (Lcom/kairowan/flowdownload/download/data/DownloadStore;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun markQueued-2USRhLg$default (Lcom/kairowan/flowdownload/download/data/DownloadStore;Ljava/lang/String;JZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun nextQueued$default (Lcom/kairowan/flowdownload/download/data/DownloadStore;ILjava/util/List;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun observeSummary$default (Lcom/kairowan/flowdownload/download/data/DownloadStore;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun summary$default (Lcom/kairowan/flowdownload/download/data/DownloadStore;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/data/DownloadTaskRunResult {
+}
+
+public final class com/kairowan/flowdownload/download/data/DownloadTaskRunResult$Cancelled : com/kairowan/flowdownload/download/data/DownloadTaskRunResult {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/data/DownloadTaskRunResult$Cancelled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/data/DownloadTaskRunResult$Failed : com/kairowan/flowdownload/download/data/DownloadTaskRunResult {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadFailure;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadFailure;)Lcom/kairowan/flowdownload/download/data/DownloadTaskRunResult$Failed;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/data/DownloadTaskRunResult$Failed;Lcom/kairowan/flowdownload/download/model/DownloadFailure;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/data/DownloadTaskRunResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/data/DownloadTaskRunResult$Paused : com/kairowan/flowdownload/download/data/DownloadTaskRunResult {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/data/DownloadTaskRunResult$Paused;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/data/DownloadTaskRunResult$Success : com/kairowan/flowdownload/download/data/DownloadTaskRunResult {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/data/DownloadTaskRunResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/data/DownloadTaskRunner {
+	public fun <init> (Lcom/kairowan/flowdownload/download/data/DownloadStore;Lcom/kairowan/flowdownload/download/network/HttpDownloadEngine;Lcom/kairowan/flowdownload/download/model/Clock;Z)V
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/download/data/DownloadStore;Lcom/kairowan/flowdownload/download/network/HttpDownloadEngine;Lcom/kairowan/flowdownload/download/model/Clock;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun run-XKGsigM (Ljava/lang/String;Lcom/kairowan/flowdownload/download/network/DownloadStopController;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/data/DownloadTaskScheduler {
+	public abstract fun cancel-XKGsigM (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun pause-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun resumePending (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun schedule-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/data/MutableStopController : com/kairowan/flowdownload/download/network/DownloadStopController {
+	public fun <init> ()V
+	public fun getReason ()Lcom/kairowan/flowdownload/download/network/DownloadStopReason;
+	public fun setReason (Lcom/kairowan/flowdownload/download/network/DownloadStopReason;)V
+}
+
+public final class com/kairowan/flowdownload/download/data/PendingStopReason : java/lang/Enum {
+	public static final field CANCEL Lcom/kairowan/flowdownload/download/data/PendingStopReason;
+	public static final field PAUSE Lcom/kairowan/flowdownload/download/data/PendingStopReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/kairowan/flowdownload/download/data/PendingStopReason;
+	public static fun values ()[Lcom/kairowan/flowdownload/download/data/PendingStopReason;
+}
+
+public final class com/kairowan/flowdownload/download/data/PendingStopRequest {
+	public fun <init> (Lcom/kairowan/flowdownload/download/data/PendingStopReason;Z)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/data/PendingStopReason;
+	public final fun component2 ()Z
+	public final fun copy (Lcom/kairowan/flowdownload/download/data/PendingStopReason;Z)Lcom/kairowan/flowdownload/download/data/PendingStopRequest;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/data/PendingStopRequest;Lcom/kairowan/flowdownload/download/data/PendingStopReason;ZILjava/lang/Object;)Lcom/kairowan/flowdownload/download/data/PendingStopRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeletePartialFile ()Z
+	public final fun getReason ()Lcom/kairowan/flowdownload/download/data/PendingStopReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/data/RoomDownloadStore : com/kairowan/flowdownload/download/data/DownloadStore {
+	public fun <init> (Lcom/kairowan/flowdownload/download/data/local/DownloadDatabase;Lcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;)V
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/download/data/local/DownloadDatabase;Lcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun clearOrphanedParts (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun delete-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun expired (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun findActiveByDestination (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun findPathOwner-kxLtPzo (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun get-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getActive (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByDestination (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByUrl (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getQueued (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getStopRequest-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getTerminal (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun incrementRetryCount-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun insertQueued (Lcom/kairowan/flowdownload/download/model/DownloadRequest;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun markCancelRequested-2USRhLg (Ljava/lang/String;ZJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun markCancelled-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun markFailed-5hWyNDM (Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadFailure;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun markPauseRequested-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun markPaused-ODFuCjM (Ljava/lang/String;JLjava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun markQueued-2USRhLg (Ljava/lang/String;JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun markRetryWaiting-bGo92-4 (Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadFailure;JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun markRunning-w4QPsvA (Ljava/lang/String;JLjava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun markSchedulingFailed-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun markStarting-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun markSuccess-5hWyNDM (Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun nextQueued (ILjava/util/List;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun observe-cV0EIQI (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeActive ()Lkotlinx/coroutines/flow/Flow;
+	public fun observeAll ()Lkotlinx/coroutines/flow/Flow;
+	public fun observeByDestination (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeByGroup (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeByTag (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeByUrl (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeNotifications (J)Lkotlinx/coroutines/flow/Flow;
+	public fun observeSummary (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeTerminal ()Lkotlinx/coroutines/flow/Flow;
+	public fun page (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun prepareCommit-XKGsigM (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun recoverCommit-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun recoverInterrupted (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun requeueInterrupted-XKGsigM (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun summary (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun transaction (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun updatePriority-2USRhLg (Ljava/lang/String;IJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/data/StringMapCodec {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/data/StringMapCodec;
+	public final fun decode (Ljava/lang/String;)Ljava/util/Map;
+	public final fun encode (Ljava/util/Map;)Ljava/lang/String;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/data/local/DownloadDao {
+	public abstract fun claim (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun deleteById (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun expired (Ljava/util/List;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun findByDestination (Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun findPathOwner (Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun forget (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun get (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByDestination (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByStatuses (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByUrl (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun insert (Lcom/kairowan/flowdownload/download/data/local/DownloadEntity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun nextQueued (ILjava/util/List;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun observe (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeAll ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByDestination (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByGroup (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByTag (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByUrl (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeNotifications (Ljava/util/List;J)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeStatuses (Ljava/util/List;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeSummary (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun page (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun prepareCommit (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun progress (Ljava/lang/String;JLjava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun references (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun relinquish (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun retain (Lcom/kairowan/flowdownload/download/data/local/RetainedPart;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun retained (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun summary (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun update (Lcom/kairowan/flowdownload/download/data/local/DownloadEntity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun updatePriority (Ljava/lang/String;IJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/data/local/DownloadDao_Impl : com/kairowan/flowdownload/download/data/local/DownloadDao {
+	public static final field Companion Lcom/kairowan/flowdownload/download/data/local/DownloadDao_Impl$Companion;
+	public fun <init> (Landroidx/room/RoomDatabase;)V
+	public fun claim (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun deleteById (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun expired (Ljava/util/List;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun findByDestination (Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun findPathOwner (Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun forget (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun get (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByDestination (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByStatuses (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getByUrl (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun insert (Lcom/kairowan/flowdownload/download/data/local/DownloadEntity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun nextQueued (ILjava/util/List;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun observe (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeAll ()Lkotlinx/coroutines/flow/Flow;
+	public fun observeByDestination (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeByGroup (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeByTag (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeByUrl (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeNotifications (Ljava/util/List;J)Lkotlinx/coroutines/flow/Flow;
+	public fun observeStatuses (Ljava/util/List;)Lkotlinx/coroutines/flow/Flow;
+	public fun observeSummary (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun page (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun prepareCommit (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun progress (Ljava/lang/String;JLjava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun references (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun relinquish (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun retain (Lcom/kairowan/flowdownload/download/data/local/RetainedPart;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun retained (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun summary (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun update (Lcom/kairowan/flowdownload/download/data/local/DownloadEntity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun updatePriority (Ljava/lang/String;IJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/data/local/DownloadDao_Impl$Companion {
+	public final fun getRequiredConverters ()Ljava/util/List;
+}
+
+public abstract class com/kairowan/flowdownload/download/data/local/DownloadDatabase : androidx/room/RoomDatabase {
+	public static final field Companion Lcom/kairowan/flowdownload/download/data/local/DownloadDatabase$Companion;
+	public fun <init> ()V
+	public abstract fun downloadDao ()Lcom/kairowan/flowdownload/download/data/local/DownloadDao;
+}
+
+public final class com/kairowan/flowdownload/download/data/local/DownloadDatabase$Companion {
+	public final fun getMIGRATION_1_2 ()Landroidx/room/migration/Migration;
+	public final fun getMIGRATION_2_3 ()Landroidx/room/migration/Migration;
+	public final fun getMIGRATION_3_4 ()Landroidx/room/migration/Migration;
+	public final fun getMIGRATION_4_5 ()Landroidx/room/migration/Migration;
+	public final fun getMIGRATION_5_6 ()Landroidx/room/migration/Migration;
+	public final fun getMIGRATION_6_7 ()Landroidx/room/migration/Migration;
+	public final fun getMIGRATION_7_8 ()Landroidx/room/migration/Migration;
+}
+
+public final class com/kairowan/flowdownload/download/data/local/DownloadDatabase_Impl : com/kairowan/flowdownload/download/data/local/DownloadDatabase {
+	public fun <init> ()V
+	public fun clearAllTables ()V
+	public fun createAutoMigrations (Ljava/util/Map;)Ljava/util/List;
+	public synthetic fun createOpenDelegate ()Landroidx/room/RoomOpenDelegateMarker;
+	public fun downloadDao ()Lcom/kairowan/flowdownload/download/data/local/DownloadDao;
+	public fun getRequiredAutoMigrationSpecClasses ()Ljava/util/Set;
+}
+
+public final class com/kairowan/flowdownload/download/data/local/DownloadEntity {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZILjava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIILjava/lang/Long;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZJJLjava/lang/Long;JIJLjava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZILjava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIILjava/lang/Long;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZJJLjava/lang/Long;JIJLjava/lang/String;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Z
+	public final fun component11 ()Z
+	public final fun component12 ()Z
+	public final fun component13 ()Z
+	public final fun component14 ()I
+	public final fun component15 ()Ljava/lang/String;
+	public final fun component16 ()J
+	public final fun component17 ()Ljava/lang/Long;
+	public final fun component18 ()Ljava/lang/String;
+	public final fun component19 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component20 ()Ljava/lang/String;
+	public final fun component21 ()Ljava/lang/String;
+	public final fun component22 ()Ljava/lang/String;
+	public final fun component23 ()Z
+	public final fun component24 ()I
+	public final fun component25 ()I
+	public final fun component26 ()Ljava/lang/Long;
+	public final fun component27 ()Ljava/lang/String;
+	public final fun component28 ()Ljava/lang/String;
+	public final fun component29 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component30 ()Ljava/lang/String;
+	public final fun component31 ()Z
+	public final fun component32 ()J
+	public final fun component33 ()J
+	public final fun component34 ()Ljava/lang/Long;
+	public final fun component35 ()J
+	public final fun component36 ()I
+	public final fun component37 ()J
+	public final fun component38 ()Ljava/lang/String;
+	public final fun component39 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZILjava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIILjava/lang/Long;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZJJLjava/lang/Long;JIJLjava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/data/local/DownloadEntity;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/data/local/DownloadEntity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZILjava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIILjava/lang/Long;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZJJLjava/lang/Long;JIJLjava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lcom/kairowan/flowdownload/download/data/local/DownloadEntity;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesDownloaded ()J
+	public final fun getBytesPerSecond ()Ljava/lang/Long;
+	public final fun getCommitSha256 ()Ljava/lang/String;
+	public final fun getCreatedAtEpochMs ()J
+	public final fun getCreatedMediaUri ()Ljava/lang/String;
+	public final fun getDeletePartialOnCancel ()Z
+	public final fun getDestination ()Ljava/lang/String;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getETag ()Ljava/lang/String;
+	public final fun getErrorCategory ()Ljava/lang/String;
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public final fun getExpectedSha256 ()Ljava/lang/String;
+	public final fun getExtrasBlob ()Ljava/lang/String;
+	public final fun getGroupName ()Ljava/lang/String;
+	public final fun getHeadersBlob ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLastModified ()Ljava/lang/String;
+	public final fun getLimitBytesPerSecond ()J
+	public final fun getMaxRetries ()I
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getNetworkType ()Ljava/lang/String;
+	public final fun getNextAttemptAtEpochMs ()Ljava/lang/Long;
+	public final fun getOverwriteExisting ()Z
+	public final fun getParallelism ()I
+	public final fun getPendingStopReason ()Ljava/lang/String;
+	public final fun getPriority ()I
+	public final fun getRequiresBatteryNotLow ()Z
+	public final fun getRequiresCharging ()Z
+	public final fun getRequiresDeviceIdle ()Z
+	public final fun getRequiresStorageNotLow ()Z
+	public final fun getRetryCount ()I
+	public final fun getRetryable ()Z
+	public final fun getStartAtEpochMs ()J
+	public final fun getStatus ()Ljava/lang/String;
+	public final fun getTag ()Ljava/lang/String;
+	public final fun getTempDestination ()Ljava/lang/String;
+	public final fun getTotalBytes ()Ljava/lang/Long;
+	public final fun getUpdatedAtEpochMs ()J
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/data/local/RetainedPart {
+	public fun <init> (Ljava/lang/String;JJ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun component3 ()J
+	public final fun copy (Ljava/lang/String;JJ)Lcom/kairowan/flowdownload/download/data/local/RetainedPart;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/data/local/RetainedPart;Ljava/lang/String;JJILjava/lang/Object;)Lcom/kairowan/flowdownload/download/data/local/RetainedPart;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getModified ()J
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSize ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/model/Clock {
+	public abstract fun now ()J
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadConflictPolicy : java/lang/Enum {
+	public static final field REJECT Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;
+	public static final field REPLACE_EXISTING Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;
+	public static final field REUSE_EXISTING Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;
+	public static fun values ()[Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadConstraints {
+	public fun <init> ()V
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;ZZZZ)V
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;ZZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;ZZZZ)Lcom/kairowan/flowdownload/download/model/DownloadConstraints;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;ZZZZILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadConstraints;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNetworkType ()Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;
+	public final fun getRequiresBatteryNotLow ()Z
+	public final fun getRequiresCharging ()Z
+	public final fun getRequiresDeviceIdle ()Z
+	public final fun getRequiresStorageNotLow ()Z
+	public final fun getRequiresSystemScheduler ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/model/DownloadEnqueueResult {
+	public abstract fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public abstract fun getRequest ()Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEnqueueResult$Created : com/kairowan/flowdownload/download/model/DownloadEnqueueResult {
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadRequest;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public final fun component2-xqoyjrY ()Ljava/lang/String;
+	public final fun copy-JHRhVpQ (Lcom/kairowan/flowdownload/download/model/DownloadRequest;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadEnqueueResult$Created;
+	public static synthetic fun copy-JHRhVpQ$default (Lcom/kairowan/flowdownload/download/model/DownloadEnqueueResult$Created;Lcom/kairowan/flowdownload/download/model/DownloadRequest;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEnqueueResult$Created;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public fun getRequest ()Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEnqueueResult$ReplacedExisting : com/kairowan/flowdownload/download/model/DownloadEnqueueResult {
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public final fun component2 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun component3-xqoyjrY ()Ljava/lang/String;
+	public final fun copy-44qSBzo (Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadEnqueueResult$ReplacedExisting;
+	public static synthetic fun copy-44qSBzo$default (Lcom/kairowan/flowdownload/download/model/DownloadEnqueueResult$ReplacedExisting;Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEnqueueResult$ReplacedExisting;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public final fun getReplacedDownloadId-xqoyjrY ()Ljava/lang/String;
+	public final fun getReplacedSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun getRequest ()Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEnqueueResult$ReusedExisting : com/kairowan/flowdownload/download/model/DownloadEnqueueResult {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public final fun component2 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Lcom/kairowan/flowdownload/download/model/DownloadEnqueueResult$ReusedExisting;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadEnqueueResult$ReusedExisting;Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEnqueueResult$ReusedExisting;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public final fun getExistingSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun getRequest ()Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/model/DownloadEvent {
+	public abstract fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public abstract fun getOccurredAtEpochMs ()J
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEvent$Cancelled : com/kairowan/flowdownload/download/model/DownloadEvent {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Cancelled;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadEvent$Cancelled;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Cancelled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public fun getOccurredAtEpochMs ()J
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEvent$Enqueued : com/kairowan/flowdownload/download/model/DownloadEvent {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Enqueued;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadEvent$Enqueued;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Enqueued;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public fun getOccurredAtEpochMs ()J
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEvent$Failed : com/kairowan/flowdownload/download/model/DownloadEvent {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/download/model/DownloadFailure;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun component2 ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/download/model/DownloadFailure;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Failed;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadEvent$Failed;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/download/model/DownloadFailure;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public final fun getFailure ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public fun getOccurredAtEpochMs ()J
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEvent$Paused : com/kairowan/flowdownload/download/model/DownloadEvent {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Paused;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadEvent$Paused;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Paused;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public fun getOccurredAtEpochMs ()J
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEvent$PriorityChanged : com/kairowan/flowdownload/download/model/DownloadEvent {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;II)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;II)Lcom/kairowan/flowdownload/download/model/DownloadEvent$PriorityChanged;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadEvent$PriorityChanged;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;IIILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$PriorityChanged;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentPriority ()I
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public fun getOccurredAtEpochMs ()J
+	public final fun getPreviousPriority ()I
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEvent$Progress : com/kairowan/flowdownload/download/model/DownloadEvent {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;JJ)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun component2 ()J
+	public final fun component3 ()J
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;JJ)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Progress;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadEvent$Progress;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;JJILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Progress;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeltaBytes ()J
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public fun getOccurredAtEpochMs ()J
+	public final fun getPreviousBytesDownloaded ()J
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEvent$Removed : com/kairowan/flowdownload/download/model/DownloadEvent {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Removed;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadEvent$Removed;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Removed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public fun getOccurredAtEpochMs ()J
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEvent$RetryWaiting : com/kairowan/flowdownload/download/model/DownloadEvent {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/download/model/DownloadFailure;J)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun component2 ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public final fun component3 ()J
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/download/model/DownloadFailure;J)Lcom/kairowan/flowdownload/download/model/DownloadEvent$RetryWaiting;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadEvent$RetryWaiting;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Lcom/kairowan/flowdownload/download/model/DownloadFailure;JILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$RetryWaiting;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public final fun getFailure ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public final fun getNextAttemptAtEpochMs ()J
+	public fun getOccurredAtEpochMs ()J
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEvent$Started : com/kairowan/flowdownload/download/model/DownloadEvent {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Started;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadEvent$Started;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Started;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public fun getOccurredAtEpochMs ()J
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadEvent$Success : com/kairowan/flowdownload/download/model/DownloadEvent {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Success;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadEvent$Success;Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadEvent$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDownloadId-xqoyjrY ()Ljava/lang/String;
+	public fun getOccurredAtEpochMs ()J
+	public final fun getSnapshot ()Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadFailure {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;Ljava/lang/String;ZLjava/lang/Long;)V
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;Ljava/lang/String;ZLjava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/Long;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;Ljava/lang/String;ZLjava/lang/Long;)Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadFailure;Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;Ljava/lang/String;ZLjava/lang/Long;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getRetryAfterEpochMs ()Ljava/lang/Long;
+	public final fun getRetryable ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadFailureCategory : java/lang/Enum {
+	public static final field CANCELLED Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field CHECKSUM_MISMATCH Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field DISK_FULL Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field FILE_CONFLICT Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field FORBIDDEN Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field HTTP_4XX Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field HTTP_5XX Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field NETWORK_UNAVAILABLE Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field NOT_FOUND Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field PAUSED Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field RANGE_NOT_SATISFIABLE Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field STORAGE_UNAVAILABLE Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field TIMEOUT Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field UNAUTHORIZED Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static final field UNKNOWN Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+	public static fun values ()[Lcom/kairowan/flowdownload/download/model/DownloadFailureCategory;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadId {
+	public static final field Companion Lcom/kairowan/flowdownload/download/model/DownloadId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadId;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadId$Companion {
+	public final fun newId-xqoyjrY ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadNetworkType : java/lang/Enum {
+	public static final field CONNECTED Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;
+	public static final field METERED Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;
+	public static final field NOT_ROAMING Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;
+	public static final field UNMETERED Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;
+	public static final field WIFI Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;
+	public static fun values ()[Lcom/kairowan/flowdownload/download/model/DownloadNetworkType;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/model/DownloadRepository {
+	public abstract fun cancel-XKGsigM (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun cancel-XKGsigM$default (Lcom/kairowan/flowdownload/download/model/DownloadRepository;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun cancelAll (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun cancelAll$default (Lcom/kairowan/flowdownload/download/model/DownloadRepository;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun cancelByGroup (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun cancelByGroup$default (Lcom/kairowan/flowdownload/download/model/DownloadRepository;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun cancelByTag (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun cancelByTag$default (Lcom/kairowan/flowdownload/download/model/DownloadRepository;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun enqueue (Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun enqueue-eaka08s (Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun enqueueDetailed (Lcom/kairowan/flowdownload/download/model/DownloadRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun enqueueDetailed (Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun findByDestination (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun findByUrl (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun get-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getActive (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByDestination (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getByUrl (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getSummary (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getSummaryByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getSummaryByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getTerminal (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun observe-cV0EIQI (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeActive ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeAll ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByDestination (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByGroup (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByTag (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeByUrl (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeEvents ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeEvents-cV0EIQI (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeSummary ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeSummaryByGroup (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeSummaryByTag (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun observeTerminal ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun pause-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun pauseAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun pauseByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun pauseByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun resume-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun resumeAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun resumeByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun resumeByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun retry-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun retryAllFailed (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun retryByGroup (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun retryByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun updatePriority-XKGsigM (Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadRepository$DefaultImpls {
+	public static synthetic fun cancel-XKGsigM$default (Lcom/kairowan/flowdownload/download/model/DownloadRepository;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun cancelAll$default (Lcom/kairowan/flowdownload/download/model/DownloadRepository;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun cancelByGroup$default (Lcom/kairowan/flowdownload/download/model/DownloadRepository;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun cancelByTag$default (Lcom/kairowan/flowdownload/download/model/DownloadRepository;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadRequest {
+	public static final field Companion Lcom/kairowan/flowdownload/download/model/DownloadRequest$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;JIJLjava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;JIJLjava/lang/String;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-xqoyjrY ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;
+	public final fun component12 ()Z
+	public final fun component13 ()I
+	public final fun component14 ()I
+	public final fun component15 ()Ljava/lang/String;
+	public final fun component16 ()J
+	public final fun component17 ()I
+	public final fun component18 ()J
+	public final fun component19 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component20 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/Map;
+	public final fun component8 ()Ljava/util/Map;
+	public final fun component9 ()Lcom/kairowan/flowdownload/download/model/DownloadConstraints;
+	public final fun copy-kQLRpfI (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;JIJLjava/lang/String;Ljava/util/List;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public static synthetic fun copy-kQLRpfI$default (Lcom/kairowan/flowdownload/download/model/DownloadRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;JIJLjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConflictPolicy ()Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;
+	public final fun getConstraints ()Lcom/kairowan/flowdownload/download/model/DownloadConstraints;
+	public final fun getCreatedMediaUri ()Ljava/lang/String;
+	public final fun getDestination ()Ljava/lang/String;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getExpectedSha256 ()Ljava/lang/String;
+	public final fun getExtras ()Ljava/util/Map;
+	public final fun getGroup ()Ljava/lang/String;
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getId-xqoyjrY ()Ljava/lang/String;
+	public final fun getLimitBytesPerSecond ()J
+	public final fun getMaxRetries ()I
+	public final fun getMirrorUrls ()Ljava/util/List;
+	public final fun getOverwriteExisting ()Z
+	public final fun getParallelism ()I
+	public final fun getPriority ()I
+	public final fun getStartAtEpochMs ()J
+	public final fun getTag ()Ljava/lang/String;
+	public final fun getTempFilePath ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadRequest$Companion {
+	public final fun contentUri-4BrjAGA (Ljava/lang/String;Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+	public static synthetic fun contentUri-4BrjAGA$default (Lcom/kairowan/flowdownload/download/model/DownloadRequest$Companion;Ljava/lang/String;Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConflictPolicy;ZIILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadRequest;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadSnapshot {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadStatus;JLjava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;IIILjava/lang/Long;JLjava/lang/String;Ljava/lang/String;ZJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadStatus;JLjava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;IIILjava/lang/Long;JLjava/lang/String;Ljava/lang/String;ZJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-xqoyjrY ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/Long;
+	public final fun component11 ()Ljava/lang/Integer;
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component14 ()Lcom/kairowan/flowdownload/download/model/DownloadConstraints;
+	public final fun component15 ()I
+	public final fun component16 ()I
+	public final fun component17 ()I
+	public final fun component18 ()Ljava/lang/Long;
+	public final fun component19 ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component20 ()Ljava/lang/String;
+	public final fun component21 ()Ljava/lang/String;
+	public final fun component22 ()Z
+	public final fun component23 ()J
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/Map;
+	public final fun component8 ()Lcom/kairowan/flowdownload/download/model/DownloadStatus;
+	public final fun component9 ()J
+	public final fun copy-qmQkpq4 (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadStatus;JLjava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;IIILjava/lang/Long;JLjava/lang/String;Ljava/lang/String;ZJ)Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public static synthetic fun copy-qmQkpq4$default (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadStatus;JLjava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;IIILjava/lang/Long;JLjava/lang/String;Ljava/lang/String;ZJILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesDownloaded ()J
+	public final fun getBytesPerSecond ()Ljava/lang/Long;
+	public final fun getCanCancel ()Z
+	public final fun getCanPause ()Z
+	public final fun getCanResume ()Z
+	public final fun getCanRetry ()Z
+	public final fun getConstraints ()Lcom/kairowan/flowdownload/download/model/DownloadConstraints;
+	public final fun getCreatedAtEpochMs ()J
+	public final fun getDestination ()Ljava/lang/String;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getETag ()Ljava/lang/String;
+	public final fun getExpectedSha256 ()Ljava/lang/String;
+	public final fun getExtras ()Ljava/util/Map;
+	public final fun getGroup ()Ljava/lang/String;
+	public final fun getId-xqoyjrY ()Ljava/lang/String;
+	public final fun getLastModified ()Ljava/lang/String;
+	public final fun getMaxRetries ()I
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getNextAttemptAtEpochMs ()Ljava/lang/Long;
+	public final fun getOverwriteExisting ()Z
+	public final fun getPriority ()I
+	public final fun getProgressFraction ()Ljava/lang/Float;
+	public final fun getProgressPercent ()Ljava/lang/Integer;
+	public final fun getRemainingRetries ()I
+	public final fun getRemainingTimeMillis ()Ljava/lang/Long;
+	public final fun getRetryCount ()I
+	public final fun getStatus ()Lcom/kairowan/flowdownload/download/model/DownloadStatus;
+	public final fun getTag ()Ljava/lang/String;
+	public final fun getTotalBytes ()Ljava/lang/Long;
+	public final fun getUpdatedAtEpochMs ()J
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isActiveLike ()Z
+	public final fun isTerminal ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/model/DownloadStatus {
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadStatus$Cancelled : com/kairowan/flowdownload/download/model/DownloadStatus {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/model/DownloadStatus$Cancelled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadStatus$Failed : com/kairowan/flowdownload/download/model/DownloadStatus {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadFailure;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadFailure;)Lcom/kairowan/flowdownload/download/model/DownloadStatus$Failed;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadStatus$Failed;Lcom/kairowan/flowdownload/download/model/DownloadFailure;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadStatus$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadStatus$Paused : com/kairowan/flowdownload/download/model/DownloadStatus {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/model/DownloadStatus$Paused;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadStatus$Queued : com/kairowan/flowdownload/download/model/DownloadStatus {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/model/DownloadStatus$Queued;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadStatus$RetryWaiting : com/kairowan/flowdownload/download/model/DownloadStatus {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadFailure;J)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public final fun component2 ()J
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadFailure;J)Lcom/kairowan/flowdownload/download/model/DownloadStatus$RetryWaiting;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadStatus$RetryWaiting;Lcom/kairowan/flowdownload/download/model/DownloadFailure;JILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadStatus$RetryWaiting;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public final fun getNextAttemptAtEpochMs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadStatus$Running : com/kairowan/flowdownload/download/model/DownloadStatus {
+	public fun <init> (Ljava/lang/Long;)V
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/Long;)Lcom/kairowan/flowdownload/download/model/DownloadStatus$Running;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadStatus$Running;Ljava/lang/Long;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadStatus$Running;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesPerSecond ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadStatus$Starting : com/kairowan/flowdownload/download/model/DownloadStatus {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/model/DownloadStatus$Starting;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadStatus$Success : com/kairowan/flowdownload/download/model/DownloadStatus {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/model/DownloadStatus$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadStatusKt {
+	public static final fun getCanCancel (Lcom/kairowan/flowdownload/download/model/DownloadStatus;)Z
+	public static final fun getCanPause (Lcom/kairowan/flowdownload/download/model/DownloadStatus;)Z
+	public static final fun getCanResume (Lcom/kairowan/flowdownload/download/model/DownloadStatus;)Z
+	public static final fun getCanRetry (Lcom/kairowan/flowdownload/download/model/DownloadStatus;)Z
+	public static final fun isActiveLike (Lcom/kairowan/flowdownload/download/model/DownloadStatus;)Z
+	public static final fun isTerminal (Lcom/kairowan/flowdownload/download/model/DownloadStatus;)Z
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadSummary {
+	public static final field Companion Lcom/kairowan/flowdownload/download/model/DownloadSummary$Companion;
+	public fun <init> (IIIIIIIIIIJLjava/lang/Long;Ljava/lang/Long;)V
+	public final fun component1 ()I
+	public final fun component10 ()I
+	public final fun component11 ()J
+	public final fun component12 ()Ljava/lang/Long;
+	public final fun component13 ()Ljava/lang/Long;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()I
+	public final fun copy (IIIIIIIIIIJLjava/lang/Long;Ljava/lang/Long;)Lcom/kairowan/flowdownload/download/model/DownloadSummary;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/model/DownloadSummary;IIIIIIIIIIJLjava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/DownloadSummary;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActiveBytesDownloaded ()J
+	public final fun getActiveCount ()I
+	public final fun getActiveKnownTotalBytes ()Ljava/lang/Long;
+	public final fun getCancelledCount ()I
+	public final fun getFailedCount ()I
+	public final fun getPausedCount ()I
+	public final fun getQueuedCount ()I
+	public final fun getRetryWaitingCount ()I
+	public final fun getRunningBytesPerSecond ()Ljava/lang/Long;
+	public final fun getRunningCount ()I
+	public final fun getSuccessCount ()I
+	public final fun getTerminalCount ()I
+	public final fun getTotalCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/DownloadSummary$Companion {
+	public final fun fromSnapshots (Ljava/util/List;)Lcom/kairowan/flowdownload/download/model/DownloadSummary;
+}
+
+public final class com/kairowan/flowdownload/download/model/PersistedDownload {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;ZILcom/kairowan/flowdownload/download/model/DownloadStatus;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Long;JJZJIJLjava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;ZILcom/kairowan/flowdownload/download/model/DownloadStatus;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Long;JJZJIJLjava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-xqoyjrY ()Ljava/lang/String;
+	public final fun component10 ()Lcom/kairowan/flowdownload/download/model/DownloadConstraints;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()Z
+	public final fun component13 ()I
+	public final fun component14 ()Lcom/kairowan/flowdownload/download/model/DownloadStatus;
+	public final fun component15 ()J
+	public final fun component16 ()Ljava/lang/Long;
+	public final fun component17 ()Ljava/lang/String;
+	public final fun component18 ()Ljava/lang/String;
+	public final fun component19 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component20 ()I
+	public final fun component21 ()I
+	public final fun component22 ()Ljava/lang/Long;
+	public final fun component23 ()J
+	public final fun component24 ()J
+	public final fun component25 ()Z
+	public final fun component26 ()J
+	public final fun component27 ()I
+	public final fun component28 ()J
+	public final fun component29 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component30 ()Ljava/util/List;
+	public final fun component31 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/util/Map;
+	public final fun component9 ()Ljava/util/Map;
+	public final fun copy-mYCb2hY (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;ZILcom/kairowan/flowdownload/download/model/DownloadStatus;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Long;JJZJIJLjava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/model/PersistedDownload;
+	public static synthetic fun copy-mYCb2hY$default (Lcom/kairowan/flowdownload/download/model/PersistedDownload;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Lcom/kairowan/flowdownload/download/model/DownloadConstraints;Ljava/lang/String;ZILcom/kairowan/flowdownload/download/model/DownloadStatus;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Long;JJZJIJLjava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/model/PersistedDownload;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesDownloaded ()J
+	public final fun getCommitSha256 ()Ljava/lang/String;
+	public final fun getConstraints ()Lcom/kairowan/flowdownload/download/model/DownloadConstraints;
+	public final fun getCreatedAtEpochMs ()J
+	public final fun getCreatedMediaUri ()Ljava/lang/String;
+	public final fun getCredentialsUnavailable ()Z
+	public final fun getDestination ()Ljava/lang/String;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getETag ()Ljava/lang/String;
+	public final fun getExpectedSha256 ()Ljava/lang/String;
+	public final fun getExtras ()Ljava/util/Map;
+	public final fun getGroup ()Ljava/lang/String;
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getId-xqoyjrY ()Ljava/lang/String;
+	public final fun getLastModified ()Ljava/lang/String;
+	public final fun getLimitBytesPerSecond ()J
+	public final fun getMaxRetries ()I
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getMirrorUrls ()Ljava/util/List;
+	public final fun getNextAttemptAtEpochMs ()Ljava/lang/Long;
+	public final fun getOverwriteExisting ()Z
+	public final fun getParallelism ()I
+	public final fun getPriority ()I
+	public final fun getRetryCount ()I
+	public final fun getStartAtEpochMs ()J
+	public final fun getStatus ()Lcom/kairowan/flowdownload/download/model/DownloadStatus;
+	public final fun getTag ()Ljava/lang/String;
+	public final fun getTempDestination ()Ljava/lang/String;
+	public final fun getTotalBytes ()Ljava/lang/Long;
+	public final fun getUpdatedAtEpochMs ()J
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/model/PersistedDownloadKt {
+	public static final fun isActiveLike (Lcom/kairowan/flowdownload/download/model/PersistedDownload;)Z
+}
+
+public final class com/kairowan/flowdownload/download/model/SystemClock : com/kairowan/flowdownload/download/model/Clock {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/model/SystemClock;
+	public fun now ()J
+}
+
+public final class com/kairowan/flowdownload/download/network/DownloadProgressSample {
+	public fun <init> (JLjava/lang/Long;Ljava/lang/Long;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (JLjava/lang/Long;Ljava/lang/Long;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (JLjava/lang/Long;Ljava/lang/Long;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/network/DownloadProgressSample;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/network/DownloadProgressSample;JLjava/lang/Long;Ljava/lang/Long;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/network/DownloadProgressSample;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesDownloaded ()J
+	public final fun getBytesPerSecond ()Ljava/lang/Long;
+	public final fun getCommitSha256 ()Ljava/lang/String;
+	public final fun getETag ()Ljava/lang/String;
+	public final fun getLastModified ()Ljava/lang/String;
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getTotalBytes ()Ljava/lang/Long;
+	public final fun getUpdatedAtEpochMs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/network/DownloadStopController {
+	public abstract fun getReason ()Lcom/kairowan/flowdownload/download/network/DownloadStopReason;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/network/DownloadStopReason {
+}
+
+public final class com/kairowan/flowdownload/download/network/DownloadStopReason$Cancel : com/kairowan/flowdownload/download/network/DownloadStopReason {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/kairowan/flowdownload/download/network/DownloadStopReason$Cancel;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/network/DownloadStopReason$Cancel;ZILjava/lang/Object;)Lcom/kairowan/flowdownload/download/network/DownloadStopReason$Cancel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeletePartialFile ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/network/DownloadStopReason$Pause : com/kairowan/flowdownload/download/network/DownloadStopReason {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/network/DownloadStopReason$Pause;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/network/DownloadTerminalResult {
+}
+
+public final class com/kairowan/flowdownload/download/network/DownloadTerminalResult$Cancelled : com/kairowan/flowdownload/download/network/DownloadTerminalResult {
+	public fun <init> (JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Z)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun copy (JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Z)Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Cancelled;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Cancelled;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Cancelled;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesDownloaded ()J
+	public final fun getDeletePartialFile ()Z
+	public final fun getETag ()Ljava/lang/String;
+	public final fun getLastModified ()Ljava/lang/String;
+	public final fun getTotalBytes ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/network/DownloadTerminalResult$Failed : com/kairowan/flowdownload/download/network/DownloadTerminalResult {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/DownloadFailure;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public final fun component2 ()J
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Lcom/kairowan/flowdownload/download/model/DownloadFailure;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Failed;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Failed;Lcom/kairowan/flowdownload/download/model/DownloadFailure;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesDownloaded ()J
+	public final fun getETag ()Ljava/lang/String;
+	public final fun getFailure ()Lcom/kairowan/flowdownload/download/model/DownloadFailure;
+	public final fun getLastModified ()Ljava/lang/String;
+	public final fun getTotalBytes ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/network/DownloadTerminalResult$Paused : com/kairowan/flowdownload/download/network/DownloadTerminalResult {
+	public fun <init> (JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Paused;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Paused;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Paused;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesDownloaded ()J
+	public final fun getETag ()Ljava/lang/String;
+	public final fun getLastModified ()Ljava/lang/String;
+	public final fun getTotalBytes ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/network/DownloadTerminalResult$Success : com/kairowan/flowdownload/download/network/DownloadTerminalResult {
+	public fun <init> (JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Success;
+	public static synthetic fun copy$default (Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Success;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kairowan/flowdownload/download/network/DownloadTerminalResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesDownloaded ()J
+	public final fun getETag ()Ljava/lang/String;
+	public final fun getLastModified ()Ljava/lang/String;
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getTotalBytes ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/network/HttpDownloadEngine {
+	public abstract fun run (Lcom/kairowan/flowdownload/download/model/PersistedDownload;Lcom/kairowan/flowdownload/download/network/DownloadStopController;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/network/OkHttpDownloadEngine : com/kairowan/flowdownload/download/network/HttpDownloadEngine {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/Clock;Lokhttp3/OkHttpClient;JLcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;)V
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/download/model/Clock;Lokhttp3/OkHttpClient;JLcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun run (Lcom/kairowan/flowdownload/download/model/PersistedDownload;Lcom/kairowan/flowdownload/download/network/DownloadStopController;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/network/RetrofitDownloadEngine : com/kairowan/flowdownload/download/network/HttpDownloadEngine {
+	public fun <init> (Lcom/kairowan/flowdownload/download/model/Clock;Lretrofit2/Retrofit;JLcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;)V
+	public synthetic fun <init> (Lcom/kairowan/flowdownload/download/model/Clock;Lretrofit2/Retrofit;JLcom/kairowan/flowdownload/download/storage/DownloadDestinationAccess;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun run (Lcom/kairowan/flowdownload/download/model/PersistedDownload;Lcom/kairowan/flowdownload/download/network/DownloadStopController;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kairowan/flowdownload/download/storage/DownloadDestinationAccess {
+	public abstract fun canonicalize (Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun delete (Ljava/lang/String;)Z
+	public abstract fun exists (Ljava/lang/String;)Z
+	public abstract fun finalizeDownload (Ljava/io/File;Ljava/lang/String;Z)V
+	public abstract fun prepareDestination (Ljava/lang/String;Ljava/io/File;)V
+	public abstract fun resolveDisplayName (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun resolveTempFilePath (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/worker/DownloadWorkDataCodec {
+	public static final field INSTANCE Lcom/kairowan/flowdownload/download/worker/DownloadWorkDataCodec;
+	public final fun decodeConfig (Landroidx/work/Data;)Lcom/kairowan/flowdownload/FlowDownloadConfig;
+	public final fun decodeDownloadId-6XehgyM (Landroidx/work/Data;)Ljava/lang/String;
+	public final fun encode-PZsU0sw (Ljava/lang/String;Lcom/kairowan/flowdownload/FlowDownloadConfig;)Landroidx/work/Data;
+	public final fun uniqueWorkName-cV0EIQI (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/kairowan/flowdownload/download/worker/DownloadWorker : androidx/work/CoroutineWorker {
+	public fun <init> (Landroid/content/Context;Landroidx/work/WorkerParameters;)V
+	public fun doWork (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/kairowan/flowdownload/download/worker/DownloadWorkerNotifier {
+	public fun <init> (Landroid/content/Context;Lcom/kairowan/flowdownload/FlowDownloadNotificationConfig;)V
+	public final fun cancel-cV0EIQI (Ljava/lang/String;)V
+	public final fun createForegroundInfo (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)Landroidx/work/ForegroundInfo;
+	public final fun ensureChannel ()V
+	public final fun showTerminal (Lcom/kairowan/flowdownload/download/model/DownloadSnapshot;)V
+}
+
+public final class com/kairowan/flowdownload/download/worker/WorkManagerDownloadScheduler : com/kairowan/flowdownload/download/data/DownloadTaskScheduler {
+	public fun <init> (Landroid/content/Context;Lcom/kairowan/flowdownload/download/data/DownloadStore;Lcom/kairowan/flowdownload/FlowDownloadConfig;)V
+	public fun cancel-XKGsigM (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun pause-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun resumePending (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun schedule-PZsU0sw (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
