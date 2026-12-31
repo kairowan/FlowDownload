@@ -1,376 +1,314 @@
-# FlowDownload
+<div align="center">
 
-`FlowDownload` 是一个纯 Kotlin + Coroutines + Flow 的 Android 下载库模块，支持前台进程内下载，也支持通过 `WorkManager` 在后台继续执行。
+<img src="docs/assets/hero-banner.svg" alt="FlowDownload Hero Banner" width="100%" />
 
-当前库已经内置：
+<p>
+  <img src="https://img.shields.io/badge/Kotlin-2.3+-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Android-API%2026+-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android API 26+" />
+  <img src="https://img.shields.io/badge/Coroutines%20%26%20Flow-Reactive-006B58?style=flat-square" alt="Coroutines & Flow" />
+  <img src="https://img.shields.io/badge/WorkManager-Background-0EA5E9?style=flat-square" alt="WorkManager" />
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-Optional-4F46E5?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+  <a href="https://jitpack.io/#kairowan/FlowDownload"><img src="https://jitpack.io/v/kairowan/FlowDownload.svg" alt="JitPack" /></a>
+</p>
 
-- 队列入队、暂停、恢复、取消、重试
-- 活跃目标地址冲突处理：拒绝、复用已有任务、替换已有任务
-- 单任务查询、全量查询、按 URL / 目标地址 / 标签 / 分组查询、活跃/终态分组查询
-- 队列汇总查询与 `Flow` 汇总观察
-- 宿主可消费 `DownloadEvent` 事件流做自定义 UI、通知和埋点
-- 批量暂停、批量恢复、批量取消、批量重试
-- 批量入队与动态优先级更新
-- Room 持久化状态与应用重启恢复
-- `.part` 临时文件与 HTTP Range 断点续传
-- SHA-256 校验
-- 失败后的指数退避自动重试与 `RetryWaiting` 状态
-- 进程内模式下基于 `priority` 的真实队列调度
-- OkHttp 下载栈
-- Retrofit 下载栈
-- Uri / MediaStore / SAF 目标写入
-- WorkManager 前台服务通知
-- 宿主自定义 `OkHttpClient` / `Retrofit` 注入
-- 宿主自定义通知渲染
+**面向现代 Android 的纯 Kotlin + Coroutines + Flow 下载引擎**  
+支持前台进程内优先级队列与 WorkManager 后台持久执行，开箱提供断点续传、多路分片、镜像容灾、SHA-256 校验、Keystore 加密存储与 Compose 响应式绑定。
+
+[快速开始](#快速开始) · [核心能力](#核心能力矩阵) · [架构与状态流转](#架构与状态流转) · [Sample 全功能示例](#sample-全功能示例应用) · [宿主动作文档](docs/HOST_ACTIONS.md) · [变更记录](CHANGELOG.md)
+
+</div>
+
+---
+
+## 动态能力演示
+
+<p align="center">
+  <img src="docs/assets/download-flow-demo.svg" alt="FlowDownload Live Capabilities Animation" width="100%" />
+</p>
+
+---
+
+## 核心能力矩阵
+
+| 分类 | 核心能力 | 关键 API / 特性 |
+| --- | --- | --- |
+| **极简接入** | 3 行启动、DSL 配置、挂起等待结果、Compose 扩展 | `client.download(...)`、`downloadAndAwait(...)`、`task.collectSnapshotAsState()` |
+| **传输与容错** | Range 206 断点续传、1–8 路并发分片、HTTPS 镜像回退、单任务限速、401/403 同源刷新 | `parallelism`、`mirrorUrls`、`limitBytesPerSecond`、`FlowDownload.refreshUrl` |
+| **调度与队列** | 进程内真实优先级调度、动态并发调整、定时预约、指数退避 + `Retry-After` | `priority`、`updatePriority`、`setMaxConcurrentDownloads`、`startAtEpochMs` |
+| **后台与约束** | WorkManager 后台持久下载、系统网络/充电/电量/存储/空闲约束、前台通知 | `DownloadRuntimeMode.WORK_MANAGER`、`wifiOnly()`、`unmeteredOnly()` |
+| **存储与安全** | File / MediaStore / SAF `content://` 写入、流式 SHA-256 校验、Keystore AES-GCM 加密 | `downloadToDownloads/Pictures/Movies/Cache`、`FlowDownloadMediaStore`、`expectedSha256` |
+| **观测与运维** | 单任务/全量/Tag/Group/活跃/终态 Flow 观察、汇总统计、分组加权进度、分页与孤立分片清理 | `observeSummary()`、`groupProgress()`、`observeEvents()`、`getPage()`、`clearOrphanedParts()` |
+| **宿主扩展** | OkHttp / Retrofit 双栈切换、自定义网络注入、自定义通知渲染、统一打开/安装/分享动作 | `FlowDownloadHttpComponentFactory`、`FlowDownloadNotificationRenderer`、`FlowDownloadActions` |
+
+---
+
+## 架构与状态流转
+
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="FlowDownload Architecture Diagram" width="100%" />
+</p>
+
+### 任务生命周期状态机
+
+```mermaid
+stateDiagram-v2
+    [*] --> Queued: enqueue / download
+    Queued --> Starting: 调度器分配名额
+    Starting --> Running: HTTP 200 / 206 开始写入
+    Running --> Paused: pause() / 进程中断自动暂停
+    Queued --> Paused: pause()
+    RetryWaiting --> Paused: pause()
+    Paused --> Queued: resume()
+    Running --> RetryWaiting: 408 / 429 / 5xx / 网络波动
+    Starting --> RetryWaiting: 可重试异常 + Retry-After
+    RetryWaiting --> Starting: 退避到期自动重试
+    Running --> Success: 写入完成 + SHA-256 校验通过
+    Running --> Failed: 不可重试错误 / 摘要不匹配 / 耗尽重试
+    Failed --> Queued: retry() 手动重置本轮重试
+    Queued --> Cancelled: cancel()
+    Running --> Cancelled: cancel()
+    Paused --> Cancelled: cancel()
+    RetryWaiting --> Cancelled: cancel()
+    Success --> [*]
+    Cancelled --> [*]
+```
+
+---
 
 ## 模块依赖
 
-如果是同工程模块依赖：
+### 方式一：通过 JitPack 引入（推荐）
+
+在 `settings.gradle.kts` 中添加 JitPack 仓库：
+
+```kotlin
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+```
+
+在模块的 `build.gradle.kts` 中添加依赖：
 
 ```kotlin
 dependencies {
+    // 核心下载引擎（不依赖 Compose）
+    implementation("com.github.kairowan.FlowDownload:flowdownload:v1.0.0")
+
+    // 可选：Jetpack Compose 响应式状态扩展（collectSnapshotAsState）
+    implementation("com.github.kairowan.FlowDownload:flowdownload-compose:v1.0.0")
+}
+```
+
+### 方式二：同工程源码模块依赖
+
+```kotlin
+dependencies {
+    // 核心下载引擎（不依赖 Compose）
     implementation(project(":flowdownload"))
+
+    // 可选：Jetpack Compose 响应式状态扩展（collectSnapshotAsState）
+    implementation(project(":flowdownload-compose"))
 }
 ```
 
-## 基础初始化
+> 最低支持 **Android 8.0 (API 26)**，包名与 Android namespace 均为 `com.kairowan.flowdownload`。发布版本标签与构建配置见 [jitpack.yml](jitpack.yml)。
 
-默认使用 `OkHttp + IN_PROCESS`：
+---
 
-```kotlin
-FlowDownload.initialize(
-    context = applicationContext,
-    config = FlowDownloadConfig(),
-)
-```
+## 快速开始
 
-基础下载示例：
+### 1. 三行发起下载并等待结果
+
+默认使用 `OkHttp` 与进程内调度，首次调用 `FlowDownload.get(context)` 会自动初始化：
 
 ```kotlin
-val id = FlowDownload.get(applicationContext).enqueue(
-    DownloadRequest(
-        url = "https://example.com/files/demo.apk",
-        destination = File(filesDir, "downloads/demo.apk").absolutePath,
-        displayName = "demo.apk",
-        tag = "apk",
-        group = "upgrade",
-        extras = mapOf(
-            "scene" to "splash",
-            "entry" to "auto-check",
-        ),
-        conflictPolicy = DownloadConflictPolicy.REJECT,
-        overwriteExisting = true,
-        maxRetries = 2,
-        priority = 10,
-    ),
-)
-```
+import com.kairowan.flowdownload.*
+import java.io.File
 
-## 宿主页面如何拿状态和进度
-
-如果宿主有自己的下载列表页、详情页、进度条和成功失败提示，直接消费 `Flow<DownloadSnapshot>` 即可，不需要依赖库内置 UI。
-
-观察单任务状态：
-
-```kotlin
-FlowDownload.get(applicationContext)
-    .observe(id)
-```
-
-观察全部任务：
-
-```kotlin
-FlowDownload.get(applicationContext)
-    .observeAll()
-```
-
-按标签和分组观察：
-
-```kotlin
-FlowDownload.get(applicationContext)
-    .observeByTag("apk")
-
-FlowDownload.get(applicationContext)
-    .observeByGroup("upgrade")
-```
-
-```kotlin
-FlowDownload.get(applicationContext)
-    .observeSummaryByTag("apk")
-
-FlowDownload.get(applicationContext)
-    .observeSummaryByGroup("upgrade")
-```
-
-按 URL 和目标地址观察：
-
-```kotlin
-FlowDownload.get(applicationContext)
-    .observeByUrl("https://example.com/files/demo.apk")
-
-FlowDownload.get(applicationContext)
-    .observeByDestination(File(filesDir, "downloads/demo.apk").absolutePath)
-```
-
-一次性读取快照：
-
-```kotlin
 val client = FlowDownload.get(applicationContext)
+val task = client.download(url, File(filesDir, "downloads/demo.apk"))
 
-val snapshot = client.get(id)
-val allSnapshots = client.getAll()
-val urlSnapshots = client.getByUrl("https://example.com/files/demo.apk")
-val destinationSnapshots = client.getByDestination(
-    File(filesDir, "downloads/demo.apk").absolutePath,
-)
-val tagSnapshots = client.getByTag("apk")
-val groupSnapshots = client.getByGroup("upgrade")
-val latestByUrl = client.findByUrl("https://example.com/files/demo.apk")
-val latestByDestination = client.findByDestination(
-    File(filesDir, "downloads/demo.apk").absolutePath,
-)
-val activeSnapshots = client.getActive()
-val terminalSnapshots = client.getTerminal()
-val summary = client.getSummary()
-val tagSummary = client.getSummaryByTag("apk")
-val groupSummary = client.getSummaryByGroup("upgrade")
-```
-
-典型页面渲染方式：
-
-```kotlin
-viewModelScope.launch {
-    FlowDownload.get(applicationContext)
-        .observe(id)
-        .filterNotNull()
-        .collect { snapshot ->
-            progressBar.progress = snapshot.progressPercent ?: 0
-
-            when (val status = snapshot.status) {
-                is DownloadStatus.Queued -> showQueued()
-                is DownloadStatus.Starting -> showStarting()
-                is DownloadStatus.Running -> {
-                    showRunning(
-                        downloaded = snapshot.bytesDownloaded,
-                        total = snapshot.totalBytes,
-                        fraction = snapshot.progressFraction,
-                    )
-                }
-
-                is DownloadStatus.Paused -> showPaused()
-                is DownloadStatus.Success -> showSuccess()
-                is DownloadStatus.Cancelled -> showCancelled()
-                is DownloadStatus.RetryWaiting -> showRetryWaiting(status.nextAttemptAtEpochMs)
-                is DownloadStatus.Failed -> showFailed(status.failure.message)
-            }
-        }
-}
-```
-
-如果宿主需要“一次性事件”而不是持续状态，比如成功弹 Toast、失败弹窗、埋点上报、驱动你自己的下载通知 UI，可以直接消费 `DownloadEvent`：
-
-```kotlin
-viewModelScope.launch {
-    val client = FlowDownload.get(applicationContext)
-
-    client.observeEvents(id).collect { event ->
-        when (event) {
-            is DownloadEvent.Enqueued -> logQueued(event.snapshot.id)
-            is DownloadEvent.Started -> showStartHint()
-            is DownloadEvent.Progress -> {
-                renderProgress(
-                    downloaded = event.snapshot.bytesDownloaded,
-                    total = event.snapshot.totalBytes,
-                )
-            }
-
-            is DownloadEvent.RetryWaiting -> showRetryHint(event.nextAttemptAtEpochMs)
-            is DownloadEvent.Paused -> showPausedHint()
-            is DownloadEvent.Cancelled -> showCancelledHint()
-            is DownloadEvent.Success -> showSuccessHint()
-            is DownloadEvent.Failed -> showFailedHint(event.failure.message)
-            is DownloadEvent.PriorityChanged -> syncPriorityBadge(event.currentPriority)
-            is DownloadEvent.Removed -> removeDownloadCard(event.snapshot.id)
-        }
-    }
-}
-```
-
-当前事件流会发出这些一次性事件：
-
-- `Enqueued`
-- `Started`
-- `Progress`
-- `RetryWaiting`
-- `Paused`
-- `Cancelled`
-- `Success`
-- `Failed`
-- `PriorityChanged`
-- `Removed`
-
-页面通常会直接用到这些字段：
-
-- `snapshot.status`：判断成功、失败、暂停、取消、等待重试等状态
-- `snapshot.bytesDownloaded` / `snapshot.totalBytes`：渲染字节级进度
-- `snapshot.progressPercent` / `snapshot.progressFraction`：绑定进度条
-- `snapshot.mimeType`：用于渲染文件类型、打开 Intent 或分享逻辑
-- `snapshot.createdAtEpochMs` / `snapshot.updatedAtEpochMs`：用于排序、时间显示和列表历史
-- `snapshot.retryCount` / `snapshot.maxRetries` / `snapshot.nextAttemptAtEpochMs`：渲染重试信息
-- `snapshot.tag` / `snapshot.group` / `snapshot.extras`：做业务归类和页面筛选
-- `snapshot.expectedSha256` / `snapshot.overwriteExisting`：用于展示任务策略和校验信息
-- `snapshot.canPause` / `snapshot.canResume` / `snapshot.canCancel` / `snapshot.canRetry`：控制操作按钮
-
-## 重复入队与目标冲突
-
-当宿主多次对同一个目标地址发起下载时，可以通过 `conflictPolicy` 控制行为：
-
-- `DownloadConflictPolicy.REJECT`
-- `DownloadConflictPolicy.REUSE_EXISTING`
-- `DownloadConflictPolicy.REPLACE_EXISTING`
-
-如果你继续使用原来的 `enqueue(...)`，当策略为 `REUSE_EXISTING` 时，它会直接返回已有任务的 `DownloadId`。
-
-如果宿主需要知道本次到底是“新建任务”、“复用旧任务”还是“替换旧任务”，可以改用 `enqueueDetailed(...)`：
-
-```kotlin
-val result = FlowDownload.get(applicationContext).enqueueDetailed(
-    DownloadRequest(
-        url = "https://example.com/files/demo.apk",
-        destination = File(filesDir, "downloads/demo.apk").absolutePath,
-        conflictPolicy = DownloadConflictPolicy.REUSE_EXISTING,
-        overwriteExisting = true,
-    ),
-)
-
+// 只关心最终结果时，可直接挂起等待（取消等待协程不会中止下载）
+val result = task.awaitResult()
 when (result) {
-    is DownloadEnqueueResult.Created -> bindDownload(result.downloadId)
-    is DownloadEnqueueResult.ReusedExisting -> {
-        bindDownload(result.downloadId)
-        showAlreadyDownloadingHint(result.existingSnapshot.displayName)
-    }
+    is DownloadResult.Success -> showFile(result.snapshot.destination)
+    is DownloadResult.Failure -> showError(result.failure.message)
+    DownloadResult.Cancelled -> showCancelled()
+    DownloadResult.Removed -> hideTask()
+}
+```
 
-    is DownloadEnqueueResult.ReplacedExisting -> {
-        bindDownload(result.downloadId)
-        logReplaced(result.replacedDownloadId)
+> - 也可直接调用 `val snapshot = task.await()`：暂停或自动重试期间会继续等待，终态返回快照，记录移除返回 `null`。
+> - 入队时的参数错误、路径冲突会由 `download()` 直接抛出异常。
+> - 进度达到 100% 后可能仍处于 SHA-256 核验与落盘阶段，请始终以 `snapshot.status == DownloadStatus.Success` 判断成功。
+
+### 2. 在页面或 Jetpack Compose 中绑定状态
+
+```kotlin
+// Jetpack Compose（引入 :flowdownload-compose）
+import com.kairowan.flowdownload.compose.collectSnapshotAsState
+
+val task = remember(client, downloadId) { client.task(downloadId) }
+val snapshot by task.collectSnapshotAsState()
+```
+
+```kotlin
+// View / ViewModel 收集进度与快照
+viewModelScope.launch {
+    task.progress.collect { percent -> renderProgress(percent) } // 未知总长时为 null
+}
+```
+
+### 3. `DownloadTask` 常用速查
+
+| 场景 | 调用 |
+| --- | --- |
+| 当前快照 / 持续状态流 / 一次性事件流 | `task.snapshot()`、`task.snapshots`、`task.events` |
+| 暂停 / 继续 / 取消 / 手动重试 | `task.pause()`、`task.resume()`、`task.cancel(deletePartialFile)`、`task.retry()` |
+| 动态调整队列优先级 | `task.updatePriority(100)` |
+| 移除记录与临时文件（默认保留最终文件） | `task.remove()` |
+| 用已有 ID 重建句柄（不会重复入队或自动恢复） | `client.task(id)` |
+
+---
+
+## 常用场景指南
+
+### DSL 配置与快捷目录
+
+`client.download(url, destination) { ... }` 与 `client.downloadAndAwait(url, destination) { ... }` 支持完整的配置 DSL；第二个参数兼容 `File`、路径字符串与 `content://` `Uri`（快捷入口默认 `overwriteExisting = false`）。
+
+```kotlin
+val result = client.downloadAndAwait(url, File(filesDir, "update.zip")) {
+    tag = "upgrade"
+    group = "assets"
+    priority = 10
+    maxRetries = 3
+    limitBytesPerSecond = 2L * 1024 * 1024 // 单任务限速 2 MiB/s
+    header("Authorization", "Bearer $token")
+}
+```
+
+快捷目录入口（默认禁止覆盖，仅接收单个文件名）：
+
+```kotlin
+client.downloadToDownloads(url, "demo.zip")
+client.downloadToPictures(imageUrl, "cover.jpg")
+client.downloadToMovies(videoUrl, "preview.mp4")
+client.downloadToCache(url, "asset.dat")
+```
+
+> 前 3 个入口在 API 29+ 自动使用 MediaStore，API 26–28 写入公共目录（宿主需自行申请权限）；`downloadToCache` 无需公共目录权限。取消或移除时，库仅清理本次创建且仍为空的 pending 条目。
+
+### 多路分片、镜像回退、SHA-256 与定时调度
+
+```kotlin
+val task = client.download(url, file) {
+    expectedSha256 = trustedSha256
+    mirrorUrls = listOf("https://mirror-a.example.org/data.zip")
+    parallelism = 4
+    startAtEpochMs = System.currentTimeMillis() + 5_000L
+}
+```
+
+- **完整性校验**：顺序传输边写边算 SHA-256；配置 `expectedSha256` 后校验通过才会落盘。删除已完成任务的目标文件前会校验提交摘要，避免误删已变更文件。
+- **多路分片**：`parallelism` 默认 1、最高 8，要求可信 64 位十六进制 `expectedSha256`，且不与 `limitBytesPerSecond` 同时开启。先探测 `Range: bytes=0-0` 与强 `ETag`，不满足时安全回退单流。分片暂停后重新拉取区间并在完成后整文件校验。
+- **镜像容灾**：最多 8 个 HTTPS 镜像，要求 `expectedSha256`。遇到超时、网络异常、404 或无等待指令的 5xx 时按顺序切换；切换时自动清空原站请求头（宿主拦截器仍应按域名隔离凭证）。
+- **限速、测速与定时**：快照实时提供约 3 秒滑动窗口的 `bytesPerSecond` 与 `remainingTimeMillis`（ETA）；`startAtEpochMs` 在进程内模式要求进程存活，跨进程定时请使用 WorkManager 模式。
+- **并发与重试**：`client.setMaxConcurrentDownloads(3)` 可运行时动态调整进程内并发上限（降低时等待已运行任务结束）。408、429 和 5xx 自动指数退避并尊重 `Retry-After`（取较晚值），手动 `retry()` 重新计算本轮次数。
+- **日志与鉴权刷新**：`FlowDownload.logger = { event -> ... }` 输出不含敏感信息的脱敏事件名；`FlowDownload.refreshUrl = { id -> ... }` 可在 401/403 时提供一次同源 HTTPS 新链接（仅当次执行生效）。
+
+---
+
+## 队列观察、事件流与冲突策略
+
+### 状态流与汇总观察
+
+```kotlin
+client.observeAll()                  // 全部任务快照列表
+client.observeActive()               // 活跃任务（排队/连接/下载/暂停/退避）
+client.observeTerminal()             // 终态任务（成功/失败/取消）
+client.observeByTag("apk")           // 按业务标签观察
+client.observeByGroup("upgrade")     // 按业务分组观察
+client.observeByUrl(url)             // 按原始完整 URL 观察
+client.observeByDestination(path)    // 按目标地址观察
+
+client.observeSummary()              // 全局队列汇总（数量分布、活跃字节、总吞吐）
+client.observeSummaryByTag("apk")    // 按标签汇总
+client.observeSummaryByGroup("upgrade")
+client.groupProgress("upgrade")      // 组内所有任务按字节加权总进度（0..100 或 null）
+```
+
+> 对应的挂起一次性读取 API：`get` / `getAll` / `getActive` / `getTerminal` / `getByTag` / `getByGroup` / `getByUrl` / `getByDestination` / `findByUrl` / `findByDestination` / `getSummary` / `getSummaryByTag` / `getSummaryByGroup` / `getPage(limit, offset)`。
+
+### 一次性事件流（Toast / 埋点 / 动效触发）
+
+`observeEvents()` / `task.events` 仅发射订阅之后的变化（不重放历史），包含：`Enqueued`、`Started`、`Progress`、`RetryWaiting`、`Paused`、`Cancelled`、`Success`、`Failed`、`PriorityChanged`、`Removed`。
+
+```kotlin
+viewModelScope.launch {
+    client.observeEvents().collect { event ->
+        when (event) {
+            is DownloadEvent.RetryWaiting -> showRetryHint(event.nextAttemptAtEpochMs)
+            is DownloadEvent.Success -> showSuccessToast(event.snapshot.displayName)
+            is DownloadEvent.Failed -> reportError(event.failure)
+            else -> Unit
+        }
     }
 }
 ```
 
-这组策略当前解决的是“活跃任务已经占用了同一目标地址”的冲突；如果目标文件已经存在，是否允许覆盖仍然由 `overwriteExisting` 控制。
+### 目标冲突策略（`enqueueDetailed`）
 
-## 业务标识能力
+当活跃任务已占用同一目标地址时，通过 `conflictPolicy` 精确控制行为：
 
-当前请求支持以下业务标识字段：
-
-- `tag`：适合同类型任务聚合，例如 `apk`、`image`、`video`
-- `group`：适合同一业务批次分组，例如 `upgrade`、`album-sync`
-- `extras`：适合放宿主自定义元数据，例如来源页面、埋点场景、业务 ID
-
-示例：
+- `DownloadConflictPolicy.REJECT`（默认）：拒绝入队并抛出异常
+- `DownloadConflictPolicy.REUSE_EXISTING`：复用当前活跃任务
+- `DownloadConflictPolicy.REPLACE_EXISTING`：暂停并替换旧任务（需新 ID）
 
 ```kotlin
-DownloadRequest(
-    url = "https://example.com/album/a.jpg",
-    destination = File(filesDir, "images/a.jpg").absolutePath,
-    tag = "image",
-    group = "album-sync",
-    extras = mapOf(
-        "albumId" to "9527",
-        "fromPage" to "gallery",
-    ),
-)
+when (val res = client.enqueueDetailed(request)) {
+    is DownloadEnqueueResult.Created -> bind(res.downloadId)
+    is DownloadEnqueueResult.ReusedExisting -> showAlreadyRunning(res.existingSnapshot)
+    is DownloadEnqueueResult.ReplacedExisting -> logReplaced(res.replacedDownloadId)
+}
 ```
 
-## Uri / MediaStore / SAF 目标
+---
 
-除了文件路径，当前版本也支持直接写入 `content://` 目标，包括 MediaStore 和用户通过 SAF 选择得到的 `Uri`。
+## MediaStore、SAF 与系统约束
 
-如果宿主只是已经拿到了一个现成的 `Uri`，可以继续直接用 `DownloadRequest.contentUri(...)`：
-
-```kotlin
-val downloadUri: Uri = pickedDocumentUri
-
-val id = FlowDownload.get(applicationContext).enqueue(
-    DownloadRequest.contentUri(
-        url = "https://example.com/files/demo.apk",
-        destinationUri = downloadUri,
-        displayName = "demo.apk",
-        tag = "apk",
-        group = "picked-target",
-        overwriteExisting = true,
-    ),
-)
-```
-
-如果宿主想直接让库帮你创建 MediaStore 目标，而不是自己写 `ContentResolver.insert(...)`，现在可以使用 `FlowDownloadMediaStore`：
+### MediaStore & SAF `content://`
 
 ```kotlin
+// 1. 直接写入 SAF 选择的 content:// Uri
+client.download(url, pickedDocumentUri) { overwriteExisting = true }
+
+// 2. 通过 FlowDownloadMediaStore 预创建（API 29+）
 val request = FlowDownloadMediaStore.downloads(
     context = applicationContext,
-    url = "https://example.com/files/demo.apk",
+    url = url,
     displayName = "demo.apk",
     relativePath = "Download/FlowDownload",
     mimeType = "application/vnd.android.package-archive",
     tag = "apk",
-    group = "media-store",
     overwriteExisting = true,
 )
+client.enqueue(request)
 
-FlowDownload.get(applicationContext).enqueue(request)
-```
-
-也支持图片、视频、音频集合：
-
-```kotlin
-val imageRequest = FlowDownloadMediaStore.images(
-    context = applicationContext,
-    url = "https://example.com/image/banner.webp",
-    displayName = "banner.webp",
-    relativePath = "Pictures/FlowDownload",
-    mimeType = "image/webp",
-)
-```
-
-如果宿主需要一次性为多个 MediaStore 目标创建下载请求，可以使用 `createRequests(...)`：
-
-```kotlin
-val requests = FlowDownloadMediaStore.createRequests(
-    context = applicationContext,
-    specs = listOf(
-        FlowDownloadMediaStore.RequestSpec(
-            url = "https://example.com/image/a.webp",
-            displayName = "a.webp",
-            collection = FlowDownloadMediaStore.Collection.IMAGES,
-            relativePath = "Pictures/FlowDownload",
-            mimeType = "image/webp",
-            tag = "album",
-        ),
-        FlowDownloadMediaStore.RequestSpec(
-            url = "https://example.com/video/b.mp4",
-            displayName = "b.mp4",
-            collection = FlowDownloadMediaStore.Collection.VIDEOS,
-            relativePath = "Movies/FlowDownload",
-            mimeType = "video/mp4",
-            tag = "album",
-        ),
-    ),
-)
-
-FlowDownload.get(applicationContext).enqueue(requests)
-```
-
-如果宿主在入队前想先查询或清理某个 MediaStore 目录下的同名条目，也可以直接使用辅助 API：
-
-```kotlin
-val existingUris = FlowDownloadMediaStore.findExisting(
+// 3. 批量创建、查询与清理同名条目
+val batch = FlowDownloadMediaStore.createRequests(applicationContext, specs)
+val existing = FlowDownloadMediaStore.findExisting(
     context = applicationContext,
     collection = FlowDownloadMediaStore.Collection.DOWNLOADS,
     displayName = "demo.apk",
     relativePath = "Download/FlowDownload",
 )
-
-val deletedCount = FlowDownloadMediaStore.deleteExisting(
+val deleted = FlowDownloadMediaStore.deleteExisting(
     context = applicationContext,
     collection = FlowDownloadMediaStore.Collection.DOWNLOADS,
     displayName = "demo.apk",
@@ -378,316 +316,113 @@ val deletedCount = FlowDownloadMediaStore.deleteExisting(
 )
 ```
 
-说明：
+> - 本地文件默认使用隔离临时文件 `.flowdownload-<uuid>.part`，`content://` 目标先写入应用缓存支持断点续传，成功后发布至目标 `Uri`；覆盖已有内容前自动缓存备份并在发布失败时尝试回写。
+> - 批量创建 `FlowDownloadMediaStore.createRequests(...)` 会自动拒绝重复目标组合；`DownloadRequest.contentUri(...)` 仍默认允许覆盖。
 
-- 对于文件路径目标，库仍然使用“最终文件 + 同名 `.part` 临时文件”的落盘模式
-- 对于 `content://` 目标，库会先下载到应用缓存中的临时文件，支持断点续传后，再在成功时写入目标 `Uri`
-- `FlowDownloadMediaStore` 会先预创建一个 MediaStore `content://` 目标，并在下载成功后自动把对应条目标记为非 pending
-- `FlowDownloadMediaStore.createRequests(...)` 会在批量请求里拒绝重复的目标组合，避免同一批次内生成多个相同 MediaStore 目标
-- `FlowDownloadMediaStore` 的便捷 builder 当前要求 Android 10（API 29）及以上；更低版本请继续传入宿主自己创建好的文件路径或 `content://` 目标
-- 如果宿主想自行约束临时文件位置，可以通过 `tempFilePath` 指定自定义临时文件路径
-- 对于 SAF 目标，宿主需要自行持有并管理对应 `Uri` 的读写权限或持久化权限
-
-## 下载约束
-
-`DownloadRequest` 支持按任务声明约束条件：
-
-```kotlin
-DownloadRequest(
-    url = "https://example.com/files/big.zip",
-    destination = File(filesDir, "downloads/big.zip").absolutePath,
-    constraints = DownloadConstraints(
-        networkType = DownloadNetworkType.UNMETERED,
-        requiresCharging = true,
-        requiresBatteryNotLow = true,
-    ),
-)
-```
-
-当前约束字段包括：
-
-- `networkType = CONNECTED`
-- `networkType = UNMETERED`
-- `networkType = NOT_ROAMING`
-- `networkType = METERED`
-- `requiresCharging`
-- `requiresBatteryNotLow`
-- `requiresStorageNotLow`
-- `requiresDeviceIdle`
-
-注意：
-
-- 这些约束依赖系统调度器能力，当前要求 `runtimeMode = DownloadRuntimeMode.WORK_MANAGER`
-- 如果你在 `IN_PROCESS` 模式下提交了非默认约束，库会直接拒绝入队，避免宿主误以为约束已生效
-
-## 切换下载栈
-
-### OkHttp
-
-```kotlin
-FlowDownload.initialize(
-    context = applicationContext,
-    config = FlowDownloadConfig(
-        httpStack = DownloadHttpStack.OKHTTP,
-    ),
-)
-```
-
-### Retrofit
-
-```kotlin
-FlowDownload.initialize(
-    context = applicationContext,
-    config = FlowDownloadConfig(
-        httpStack = DownloadHttpStack.RETROFIT,
-    ),
-)
-```
-
-`Retrofit` 模式仍然复用同一套 `OkHttpClient`，因此认证、Cookie、拦截器等策略可以保持一致。
-
-## 宿主注入网络组件
-
-如果宿主需要统一加鉴权、刷新 token、共享 Cookie、接入埋点，可以实现 `FlowDownloadHttpComponentFactory`。
-
-```kotlin
-object HostDownloadHttpFactory : FlowDownloadHttpComponentFactory {
-    override fun createOkHttpClient(
-        config: FlowDownloadConfig,
-        builder: OkHttpClient.Builder,
-    ): OkHttpClient {
-        return builder
-            .addInterceptor(AuthHeaderInterceptor())
-            .build()
-    }
-
-    override fun createRetrofit(
-        config: FlowDownloadConfig,
-        okHttpClient: OkHttpClient,
-        builder: Retrofit.Builder,
-    ): Retrofit {
-        return builder
-            .client(okHttpClient)
-            .build()
-    }
-}
-```
-
-进程内直接安装：
-
-```kotlin
-FlowDownload.installHttpComponentFactory(HostDownloadHttpFactory)
-```
-
-然后初始化：
-
-```kotlin
-FlowDownload.initialize(
-    context = applicationContext,
-    config = FlowDownloadConfig(
-        httpStack = DownloadHttpStack.RETROFIT,
-    ),
-)
-```
-
-## 宿主自定义通知渲染
-
-如果宿主已经有自己的通知样式，不想使用库默认通知，可以实现 `FlowDownloadNotificationRenderer`，接管前台通知、进程内活动通知、终态通知和通知取消逻辑。
-
-```kotlin
-object HostDownloadNotificationRenderer : FlowDownloadNotificationRenderer {
-    override fun createForegroundInfo(
-        context: Context,
-        config: FlowDownloadNotificationConfig,
-        snapshot: DownloadSnapshot,
-    ): ForegroundInfo {
-        val notification = NotificationCompat.Builder(context, config.channelId)
-            .setSmallIcon(R.drawable.ic_download)
-            .setContentTitle(snapshot.displayName ?: "下载中")
-            .setContentText("${snapshot.progressPercent ?: 0}%")
-            .setProgress(100, snapshot.progressPercent ?: 0, snapshot.totalBytes == null)
-            .build()
-        return ForegroundInfo(snapshot.id.value.hashCode(), notification)
-    }
-
-    override fun showActiveNotification(
-        context: Context,
-        config: FlowDownloadNotificationConfig,
-        snapshot: DownloadSnapshot,
-    ) {
-        // 这里渲染 IN_PROCESS 模式下的活动通知
-    }
-
-    override fun showTerminalNotification(
-        context: Context,
-        config: FlowDownloadNotificationConfig,
-        snapshot: DownloadSnapshot,
-    ) {
-        // 这里渲染宿主自己的成功/失败通知
-    }
-
-    override fun cancelNotification(
-        context: Context,
-        config: FlowDownloadNotificationConfig,
-        downloadId: DownloadId,
-    ) {
-        NotificationManagerCompat.from(context).cancel(downloadId.value.hashCode())
-    }
-}
-```
-
-进程内直接安装：
-
-```kotlin
-FlowDownload.installNotificationRenderer(HostDownloadNotificationRenderer)
-```
-
-或者在初始化时传入：
-
-```kotlin
-FlowDownload.initialize(
-    context = applicationContext,
-    config = FlowDownloadConfig(),
-    notificationRenderer = HostDownloadNotificationRenderer,
-)
-```
-
-补充说明：
-
-- 如果你只是要做宿主页面自己的下载卡片、弹窗、进度条、埋点，优先消费 `observe(...)` / `observeAll()` / `observeEvents()` 即可
-- 如果你启用了 `FlowDownloadNotificationConfig.enabled = true`，现在 `IN_PROCESS` 和 `WORK_MANAGER` 两种模式都会自动驱动系统通知
-- `createForegroundInfo(...)` 主要服务 `WORK_MANAGER` 前台通知；`showActiveNotification(...)` 主要服务 `IN_PROCESS` 活动通知
-- 如果你启用了 `WorkManager` 持久后台下载，Android 前台服务仍然需要通知，此时建议通过 `FlowDownloadNotificationRenderer` 接管系统通知渲染
-
-如果你使用 `WorkManager`，并且希望在进程被系统回收后仍然恢复宿主自己的通知渲染器，建议把类名配置进去：
+### WorkManager 后台持久与下载约束
 
 ```kotlin
 FlowDownload.initialize(
     context = applicationContext,
     config = FlowDownloadConfig(
         runtimeMode = DownloadRuntimeMode.WORK_MANAGER,
-        notification = FlowDownloadNotificationConfig(
-            rendererClassName = HostDownloadNotificationRenderer::class.java.name,
-        ),
-    ),
-)
-```
-
-## 后台持久下载
-
-如果任务需要在页面退出或进程回收后继续运行，建议启用 `WorkManager` 模式。
-
-```kotlin
-FlowDownload.initialize(
-    context = applicationContext,
-    config = FlowDownloadConfig(
-        runtimeMode = DownloadRuntimeMode.WORK_MANAGER,
-        httpStack = DownloadHttpStack.OKHTTP,
+        httpStack = DownloadHttpStack.OKHTTP, // 或 DownloadHttpStack.RETROFIT
         httpComponentFactoryClassName = HostDownloadHttpFactory::class.java.name,
         notification = FlowDownloadNotificationConfig(
+            enabled = true,
             rendererClassName = HostDownloadNotificationRenderer::class.java.name,
         ),
     ),
 )
+
+client.download(url, file) {
+    wifiOnly() // 或 unmeteredOnly() / 自定义 DownloadConstraints
+    constraints = constraints.copy(
+        requiresCharging = true,
+        requiresBatteryNotLow = true,
+        requiresStorageNotLow = true,
+    )
+}
 ```
 
-注意：
+> 支持网络类型 `CONNECTED` / `UNMETERED` / `WIFI`（API 28+ 系统 Wi-Fi 请求，API 26–27 联网约束 + 执行前校验）/ `NOT_ROAMING` / `METERED`，以及 `requiresCharging`、`requiresBatteryNotLow`、`requiresStorageNotLow`、`requiresDeviceIdle`。在 `IN_PROCESS` 模式下提交非默认约束会被主动拒绝，避免静默失效。
 
-- `WORK_MANAGER` 模式下，建议 `httpComponentFactoryClassName` 指向一个可反射恢复的类
-- 推荐使用 Kotlin `object` 单例，或者提供公开无参构造
-- 如果后台任务要复用鉴权链路，不要只在界面层临时创建下载客户端
+---
 
-## 常用命令
+## 宿主扩展：网络栈、通知与动作
+
+- **自定义网络组件**：实现 `FlowDownloadHttpComponentFactory` 并通过 `FlowDownload.installHttpComponentFactory(...)` 或 `httpComponentFactoryClassName` 注入自定义 `OkHttpClient` / `Retrofit`（统一鉴权、拦截器、Cookie、埋点）。`WORK_MANAGER` 模式下推荐使用 Kotlin `object` 或公开无参构造以便进程重建反射恢复。
+- **自定义通知渲染**：实现 `FlowDownloadNotificationRenderer`，分别接管 `createForegroundInfo`（WorkManager 前台通知）、`showActiveNotification`（进程内活动通知）、`showTerminalNotification`（终态通知）与 `cancelNotification`。
+- **统一宿主动作（打开 / 安装 / 分享 / 通知按钮）**：`FlowDownloadActions` 提供 `availableActionTypes`、`resolveActionSupport`、`executeAction`、`canRequestPackageInstalls`、`createManageUnknownSourcesIntent` 等完整能力，详见 **[docs/HOST_ACTIONS.md](docs/HOST_ACTIONS.md)**。
+
+### 批量控制与运维清理速查
 
 ```kotlin
-val client = FlowDownload.get(applicationContext)
+client.pauseAll(); client.pauseByTag("batch"); client.pauseByGroup("pack")
+client.resumeAll(); client.resumeByTag("batch"); client.resumeByGroup("pack")
+client.cancelAll(deletePartialFiles = true); client.cancelByTag("batch"); client.cancelByGroup("pack")
+client.retryAllFailed(); client.retryByTag("batch"); client.retryByGroup("pack")
 
-client.enqueue(
-    listOf(
-        DownloadRequest(
-            url = "https://example.com/a.bin",
-            destination = File(filesDir, "downloads/a.bin").absolutePath,
-            tag = "batch",
-            group = "task-group-1",
-        ),
-        DownloadRequest(
-            url = "https://example.com/b.bin",
-            destination = File(filesDir, "downloads/b.bin").absolutePath,
-            tag = "batch",
-            group = "task-group-1",
-        ),
-    ),
-)
-
-client.pause(id)
-client.pauseAll()
-client.pauseByTag("batch")
-client.pauseByGroup("task-group-1")
-client.resume(id)
-client.resumeAll()
-client.resumeByTag("batch")
-client.resumeByGroup("task-group-1")
-client.cancel(id, deletePartialFile = true)
-client.cancelAll(deletePartialFiles = true)
-client.cancelByTag("batch", deletePartialFiles = true)
-client.cancelByGroup("task-group-1", deletePartialFiles = true)
-client.retry(id)
-client.retryAllFailed()
-client.retryByTag("batch")
-client.retryByGroup("task-group-1")
-client.updatePriority(id, priority = 100)
-client.remove(id, deleteFinalFile = false, deletePartialFile = true)
-client.remove(listOf(id1, id2), deleteFinalFile = false, deletePartialFile = true)
-client.removeByTag("batch", deleteFinalFiles = false, deletePartialFiles = true)
-client.removeByGroup("task-group-1", deleteFinalFiles = false, deletePartialFiles = true)
-client.clearTerminalRecords(deleteFinalFiles = false, deletePartialFiles = true)
-client.clearTerminalRecordsByTag("batch", deleteFinalFiles = false, deletePartialFiles = true)
-client.clearTerminalRecordsByGroup("task-group-1", deleteFinalFiles = false, deletePartialFiles = true)
-client.clearAllRecords(deleteFinalFiles = false, deletePartialFiles = true)
-client.clearAllRecordsByTag("batch", deleteFinalFiles = false, deletePartialFiles = true)
-client.clearAllRecordsByGroup("task-group-1", deleteFinalFiles = false, deletePartialFiles = true)
+client.remove(id); client.remove(ids); client.removeByTag("batch"); client.removeByGroup("pack")
+client.clearTerminalRecords(); client.clearTerminalRecordsByTag("batch"); client.clearTerminalRecordsByGroup("pack")
+client.clearAllRecords(); client.clearExpired(beforeEpochMs); client.clearOrphanedParts(beforeEpochMs)
 ```
 
-如果任务进入 `RetryWaiting`，宿主仍然可以正常：
+---
 
-- `pause(id)` 暂停自动重试
-- `cancel(id)` 取消等待中的任务
-- 通过 `observe(id)` / `observeAll()` 读取 `nextAttemptAtEpochMs`
+## Sample 全功能示例应用
 
-## 状态辅助字段
+`sample` 模块是一个**内置本地回环演示服务（`127.0.0.1`，完全离线可用）**的 Jetpack Compose 全功能演示应用，覆盖库内所有核心与高级特性，并配有流畅的 Material 3 动效体验：
 
-`DownloadSnapshot` 当前额外提供：
+| 标签页 | 包含功能与交互亮点 | 源码入口 |
+| --- | --- | --- |
+| **队列（Queue）** | 环形仪表盘动画、实时吞吐波形图（Canvas Sparkline）、流光扫过进度条、`task.collectSnapshotAsState()` 焦点卡片、`groupProgress` 分组进度卡片、优先级 `P+20` 动态调整、`FlowDownloadActions` 一键打开/分享、任务详情平滑展开与列表项重排动画 | [QueueScreen.kt](sample/src/main/java/com/kairowan/flowdownload/sample/ui/QueueScreen.kt) |
+| **场景（Scenarios）** | 6 大交互实验室：① 标准 Range 206 续传 / 4 路分片 + SHA-256 / 错误摘要拦截；② 限速滑块 / 503 + `Retry-After` 倒计时自动恢复 / 定时预约；③ 批量 4 优先级队列（P10–P100）& `downloadAndAwait`；④ `enqueueDetailed` 冲突策略对比（REJECT / REUSE / REPLACE）；⑤ Cache / MediaStore / SAF `content://` 写入；⑥ 自定义 URL / Header / Mirror / WorkManager 约束构建器 | [ScenariosScreen.kt](sample/src/main/java/com/kairowan/flowdownload/sample/ui/ScenariosScreen.kt) |
+| **引擎与日志（Lab）** | 运行时热切换 `IN_PROCESS` / `WORK_MANAGER` 与 `OKHTTP` / `RETROFIT`、并发滑块实时调用 `setMaxConcurrentDownloads`、通知开关与 Android 13+ 权限申请、APK 未知来源权限检测、`getPage` 分页探针、`clearExpired` / `clearOrphanedParts` 维护，以及 `observeEvents()` + `FlowDownload.logger` + HTTP 拦截器实时日志台 | [LabScreen.kt](sample/src/main/java/com/kairowan/flowdownload/sample/ui/LabScreen.kt) |
 
-- `isTerminal`
-- `isActiveLike`
-- `canPause`
-- `canResume`
-- `canCancel`
-- `canRetry`
-- `remainingRetries`
-- `progressFraction`
+运行示例应用：
 
-`DownloadSummary` 当前提供：
+```sh
+./gradlew :sample:assembleDebug
+```
 
-- `totalCount`
-- `activeCount`
-- `terminalCount`
-- `queuedCount`
-- `retryWaitingCount`
-- `runningCount`
-- `pausedCount`
-- `successCount`
-- `failedCount`
-- `cancelledCount`
-- `activeBytesDownloaded`
-- `activeKnownTotalBytes`
-- `runningBytesPerSecond`
+---
 
-## 当前模块结构
+## 安全设计、数据库迁移与权限
 
-- `com.example.flowdownload`：对外入口与配置
-- `download/model`：请求、快照、状态、失败模型、约束模型
-- `download/data`：仓库、调度器、Room 存储
-- `download/network`：OkHttp / Retrofit 下载引擎
-- `download/storage`：文件路径与 Uri 目标落盘抽象
-- `download/worker`：WorkManager 后台执行与通知
+- **Room v1 → v8 渐进升级**：v6 增加临时文件/队列索引并加密迁移旧请求头与含查询参数的 URL；v7 增加传输选项与文件提交摘要；v8 增加保留分片登记表。导出 Schema 位于 `flowdownload/schemas`。
+- **Android Keystore + AES-GCM 加密**：请求头、镜像地址及含查询参数/片段/用户信息的完整 URL 均加密落盘，快照对外自动脱敏展示；按 URL 查询请传入原始完整链接。路径、标签、文件名、分组和 `extras` 为明文存储，请勿存放凭证。跨设备恢复无法读取密钥时受影响任务会安全失败并保留记录。
+- **Android 13+ 通知权限**：库已声明 `POST_NOTIFICATIONS`，宿主在合适交互时机申请即可。未授权时默认渲染器跳过普通通知，WorkManager 前台服务通知不受影响。
+
+---
+
+## 模块结构
+
+```text
+FlowDownload/
+├── flowdownload/           # 核心库（API、Room v8、调度器、OkHttp/Retrofit 引擎、Storage、Worker）
+├── flowdownload-compose/   # 可选 Jetpack Compose 状态扩展（collectSnapshotAsState）
+├── sample/                 # 离线可体验的全功能 Compose 演示应用 + LocalDemoServer
+└── docs/                   # 宿主动作指南（HOST_ACTIONS.md）与动态 SVG 图示（assets/）
+```
+
+---
+
+## 本地验证与发布
+
+使用 JDK 17、Android SDK 36 及仓库自带的 Gradle Wrapper（SDK 路径通过 `local.properties` 或 `ANDROID_HOME` 指定）：
+
+```sh
+# 完整单元测试、公开 API ABI 校验、Lint 与 Sample Release（含 R8）验证
+./gradlew check checkKotlinAbi :flowdownload:lintRelease :sample:assembleRelease
+
+# 已连接 Android 设备时，验证真实 Android Keystore 与端到端下载
+./gradlew :flowdownload:connectedDebugAndroidTest
+
+# 发布到本地 Maven 仓库（输出至 build/repository，含 AAR / POM / Sources / Dokka）
+./gradlew publishReleasePublicationToStagingRepository
+```
+
+- 本地制品坐标：`com.kairowan.flowdownload:flowdownload:1.0.0` 与 `com.kairowan.flowdownload:flowdownload-compose:1.0.0`（版本号在 `gradle.properties` 的 `VERSION_NAME` 中维护，支持 `-PVERSION_NAME=...` 覆盖）。
+- 环境变量 `SIGNING_KEY`（ASCII 装甲 PGP 私钥）与 `SIGNING_PASSWORD` 配置后自动签名；未配置时生成未签名本地制品。
+- 变更公开接口后请先审查差异，再用 `./gradlew updateKotlinAbi` 更新基线。

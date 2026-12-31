@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="FlowDownload Architecture Diagram">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091315" />
+      <stop offset="100%" stop-color="#0F2326" />
+    </linearGradient>
+    <style>
+      .flow-line {
+        stroke-dasharray: 7 7;
+        animation: flowDown 2.2s linear infinite;
+      }
+      .flow-up {
+        stroke-dasharray: 7 7;
+        animation: flowUp 2.6s linear infinite;
+      }
+      @keyframes flowDown {
+        from { stroke-dashoffset: 28; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes flowUp {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: 28; }
+      }
+    </style>
+  </defs>
+
+  <rect width="960" height="360" rx="20" fill="url(#archBg)" stroke="#1E3C3E" stroke-width="1.5" />
+
+  <!-- Layer 1: Host & Compose API -->
+  <g transform="translate(36, 24)">
+    <rect width="888" height="62" rx="14" fill="#102D2A" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.2" />
+    <text x="20" y="26" fill="#34D399" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">
+      应用接入层 · Public API &amp; Compose
+    </text>
+    <text x="20" y="47" fill="#D1FAE5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+      FlowDownload.get() · client.download { ... } · DownloadTask · collectSnapshotAsState() · FlowDownloadActions
+    </text>
+  </g>
+
+  <!-- Animated connectors L1 <-> L2 -->
+  <line x1="280" y1="86" x2="280" y2="118" stroke="#34D399" stroke-width="2" class="flow-line" />
+  <line x1="680" y1="86" x2="680" y2="118" stroke="#38BDF8" stroke-width="2" class="flow-up" />
+  <text x="292" y="106" fill="#6EE7B7" font-family="-apple-system, sans-serif" font-size="10.5">入队 / 控制命令</text>
+  <text x="692" y="106" fill="#7DD3FC" font-family="-apple-system, sans-serif" font-size="10.5">Flow&lt;Snapshot / Event&gt;</text>
+
+  <!-- Layer 2: Repository, Enqueuer & Room v8 -->
+  <g transform="translate(36, 118)">
+    <rect width="430" height="68" rx="14" fill="#112430" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.2" />
+    <text x="18" y="26" fill="#38BDF8" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">
+      任务编排与冲突事务 · Enqueuer &amp; Repository
+    </text>
+    <text x="18" y="48" fill="#BAE6FD" font-family="ui-monospace, monospace" font-size="11">
+      REJECT / REUSE / REPLACE · 批处理 · 摘要汇总 · 分页
+    </text>
+
+    <rect x="458" y="0" width="430" height="68" rx="14" fill="#181F36" stroke="#818CF8" stroke-opacity="0.55" stroke-width="1.2" />
+    <text x="476" y="26" fill="#A5B4FC" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">
+      持久化与安全存储 · Room v8 + Keystore AES-GCM
+    </text>
+    <text x="476" y="48" fill="#E0E7FF" font-family="ui-monospace, monospace" font-size="11">
+      v1→v8 迁移 · 加密 URL/Header/Mirror · 分片登记表
+    </text>
+  </g>
+
+  <!-- Animated connectors L2 -> L3 -->
+  <line x1="250" y1="186" x2="250" y2="218" stroke="#2DD4BF" stroke-width="2" class="flow-line" />
+  <line x1="710" y1="186" x2="710" y2="218" stroke="#A5B4FC" stroke-width="2" class="flow-line" />
+
+  <!-- Layer 3: Schedulers & Engines / Storage -->
+  <g transform="translate(36, 218)">
+    <!-- Dual Scheduler -->
+    <rect width="284" height="114" rx="14" fill="#12282B" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1.2" />
+    <text x="16" y="26" fill="#2DD4BF" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">
+      双调度引擎 · Schedulers
+    </text>
+    <text x="16" y="50" fill="#CCFBF1" font-family="-apple-system, sans-serif" font-size="11.5">• IN_PROCESS 优先级并发调度</text>
+    <text x="16" y="70" fill="#CCFBF1" font-family="-apple-system, sans-serif" font-size="11.5">• WORK_MANAGER 后台持久执行</text>
+    <text x="16" y="90" fill="#99F6E4" font-family="-apple-system, sans-serif" font-size="11.5">• 系统网络/充电约束 + 前台通知</text>
+
+    <!-- HTTP Transfer Engine -->
+    <rect x="302" y="0" width="284" height="114" rx="14" fill="#132630" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2" />
+    <text x="318" y="26" fill="#38BDF8" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">
+      传输内核 · HTTP Engines
+    </text>
+    <text x="318" y="50" fill="#E0F2FE" font-family="-apple-system, sans-serif" font-size="11.5">• OkHttp / Retrofit 可切换可注入</text>
+    <text x="318" y="70" fill="#E0F2FE" font-family="-apple-system, sans-serif" font-size="11.5">• Range 206 续传 &amp; 1~8 路分片</text>
+    <text x="318" y="90" fill="#BAE6FD" font-family="-apple-system, sans-serif" font-size="11.5">• 镜像回退 · 限速 · Retry-After</text>
+
+    <!-- Storage & Integrity -->
+    <rect x="604" y="0" width="284" height="114" rx="14" fill="#132B24" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.2" />
+    <text x="620" y="26" fill="#34D399" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">
+      存储与校验 · Storage &amp; Integrity
+    </text>
+    <text x="620" y="50" fill="#D1FAE5" font-family="-apple-system, sans-serif" font-size="11.5">• File / MediaStore / SAF content://</text>
+    <text x="620" y="70" fill="#D1FAE5" font-family="-apple-system, sans-serif" font-size="11.5">• 隔离 .part 临时文件与孤立清理</text>
+    <text x="620" y="90" fill="#A7F3D0" font-family="-apple-system, sans-serif" font-size="11.5">• 流式 SHA-256 校验与提交核验</text>
+  </g>
+</svg>

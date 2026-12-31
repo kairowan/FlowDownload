@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" aria-label="FlowDownload Live Capabilities Animation">
+  <defs>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1417" />
+      <stop offset="100%" stop-color="#102124" />
+    </linearGradient>
+    <linearGradient id="barEmerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="barCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="barIndigo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+    <linearGradient id="sparkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.02" />
+    </linearGradient>
+    <style>
+      .chunk1 { animation: fillChunk1 5s ease-in-out infinite; }
+      .chunk2 { animation: fillChunk2 5s ease-in-out infinite; }
+      .chunk3 { animation: fillChunk3 5s ease-in-out infinite; }
+      .chunk4 { animation: fillChunk4 5s ease-in-out infinite; }
+      .resume-bar { animation: fillResume 6s ease-in-out infinite; }
+      .retry-bar { animation: fillRetry 6.5s ease-in-out infinite; }
+      .group-ring {
+        stroke-dasharray: 201;
+        animation: ringSweep 5.5s ease-in-out infinite;
+      }
+      .pulse-dot { animation: dotBlink 1.4s ease-in-out infinite alternate; }
+      .verify-pop { animation: verifyFade 5s ease-in-out infinite; }
+      .spark-line {
+        stroke-dasharray: 420;
+        animation: drawSpark 4.5s linear infinite;
+      }
+      @keyframes fillChunk1 {
+        0% { width: 8px; }
+        68%, 88% { width: 86px; }
+        100% { width: 8px; }
+      }
+      @keyframes fillChunk2 {
+        0%, 6% { width: 8px; }
+        74%, 88% { width: 86px; }
+        100% { width: 8px; }
+      }
+      @keyframes fillChunk3 {
+        0%, 10% { width: 8px; }
+        72%, 88% { width: 86px; }
+        100% { width: 8px; }
+      }
+      @keyframes fillChunk4 {
+        0%, 14% { width: 8px; }
+        78%, 88% { width: 86px; }
+        100% { width: 8px; }
+      }
+      @keyframes verifyFade {
+        0%, 72% { opacity: 0.25; }
+        80%, 92% { opacity: 1; }
+        100% { opacity: 0.25; }
+      }
+      @keyframes fillResume {
+        0% { width: 12px; }
+        35%, 52% { width: 175px; }
+        86%, 94% { width: 374px; }
+        100% { width: 12px; }
+      }
+      @keyframes fillRetry {
+        0%, 35% { width: 16px; opacity: 0.45; }
+        42% { width: 40px; opacity: 1; }
+        84%, 94% { width: 374px; opacity: 1; }
+        100% { width: 16px; opacity: 0.45; }
+      }
+      @keyframes ringSweep {
+        0% { stroke-dashoffset: 185; }
+        75%, 90% { stroke-dashoffset: 18; }
+        100% { stroke-dashoffset: 185; }
+      }
+      @keyframes dotBlink {
+        from { opacity: 0.35; }
+        to { opacity: 1; }
+      }
+      @keyframes drawSpark {
+        0% { stroke-dashoffset: 420; }
+        70%, 100% { stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="960" height="410" rx="20" fill="url(#panelBg)" stroke="#1E3A3A" stroke-width="1.5" />
+
+  <!-- Top Header Bar -->
+  <text x="28" y="38" fill="#E6F7F2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700">
+    FlowDownload 实时能力演示面板
+  </text>
+  <text x="28" y="57" fill="#7BA6A0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">
+    单流断点续传 · 4 路分片并发 + SHA-256 · 503 Retry-After 自动退避 · 优先级分组聚合
+  </text>
+  <g transform="translate(756, 22)">
+    <rect width="176" height="28" rx="14" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.4" />
+    <circle cx="18" cy="14" r="4.5" fill="#34D399" class="pulse-dot" />
+    <text x="32" y="18" fill="#A7F3D0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600">
+      Flow&lt;DownloadSnapshot&gt;
+    </text>
+  </g>
+
+  <!-- Card 1: Parallel 4x Chunks + SHA-256 -->
+  <g transform="translate(28, 78)">
+    <rect width="440" height="148" rx="16" fill="#112226" stroke="#1E3B40" stroke-width="1.2" />
+    <text x="20" y="30" fill="#F0FDF9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">
+      1. 多路分片并发（parallelism = 4）
+    </text>
+    <rect x="308" y="14" width="112" height="22" rx="11" fill="#10B981" fill-opacity="0.18" class="verify-pop" />
+    <text x="364" y="29" text-anchor="middle" fill="#34D399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" class="verify-pop">
+      SHA-256 ✓
+    </text>
+    <text x="20" y="50" fill="#89ABA7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+      Range: bytes=0-0 Probe → Strong ETag → 4x RandomAccessFile
+    </text>
+
+    <!-- 4 chunk tracks -->
+    <g transform="translate(20, 68)">
+      <text x="0" y="12" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">C1</text>
+      <rect x="24" y="3" width="86" height="10" rx="5" fill="#1E2F34" />
+      <rect x="24" y="3" width="86" height="10" rx="5" fill="url(#barEmerald)" class="chunk1" />
+
+      <text x="122" y="12" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">C2</text>
+      <rect x="146" y="3" width="86" height="10" rx="5" fill="#1E2F34" />
+      <rect x="146" y="3" width="86" height="10" rx="5" fill="url(#barCyan)" class="chunk2" />
+
+      <text x="244" y="12" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">C3</text>
+      <rect x="268" y="3" width="86" height="10" rx="5" fill="#1E2F34" />
+      <rect x="268" y="3" width="86" height="10" rx="5" fill="url(#barEmerald)" class="chunk3" />
+
+      <text x="0" y="42" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">C4</text>
+      <rect x="24" y="33" width="86" height="10" rx="5" fill="#1E2F34" />
+      <rect x="24" y="33" width="86" height="10" rx="5" fill="url(#barCyan)" class="chunk4" />
+
+      <text x="130" y="42" fill="#A7F3D0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11">
+        全部区间写完后全文件摘要核验，不匹配则安全回退单流
+      </text>
+    </g>
+  </g>
+
+  <!-- Card 2: Range Resume + Rate Limit + Live Speed -->
+  <g transform="translate(492, 78)">
+    <rect width="440" height="148" rx="16" fill="#112226" stroke="#1E3B40" stroke-width="1.2" />
+    <text x="20" y="30" fill="#F0FDF9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">
+      2. Range 206 断点续传 &amp; 平滑限速
+    </text>
+    <rect x="318" y="14" width="102" height="22" rx="11" fill="#0EA5E9" fill-opacity="0.18" />
+    <text x="369" y="29" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">
+      256 KiB/s
+    </text>
+    <text x="20" y="50" fill="#89ABA7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+      .flowdownload-&lt;uuid&gt;.part · pause() → resume() · ETA
+    </text>
+
+    <!-- Resume track with checkpoint marker -->
+    <rect x="20" y="66" width="398" height="10" rx="5" fill="#1E2F34" />
+    <rect x="20" y="66" width="374" height="10" rx="5" fill="url(#barCyan)" class="resume-bar" />
+    <line x1="195" y1="62" x2="195" y2="80" stroke="#FBBF24" stroke-width="2" stroke-dasharray="2 2" />
+    <text x="195" y="92" text-anchor="middle" fill="#FBBF24" font-family="-apple-system, sans-serif" font-size="10">
+      暂停断点 · If-Range 校验续传
+    </text>
+
+    <!-- Sparkline -->
+    <path d="M 20 132 L 58 124 L 96 116 L 134 119 L 172 115 L 210 132 L 248 117 L 286 113 L 324 116 L 362 114 L 416 115 L 416 138 L 20 138 Z"
+          fill="url(#sparkFill)" />
+    <path d="M 20 132 L 58 124 L 96 116 L 134 119 L 172 115 L 210 132 L 248 117 L 286 113 L 324 116 L 362 114 L 416 115"
+          fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" class="spark-line" />
+  </g>
+
+  <!-- Card 3: 503 + Retry-After Auto Backoff -->
+  <g transform="translate(28, 244)">
+    <rect width="440" height="142" rx="16" fill="#112226" stroke="#1E3B40" stroke-width="1.2" />
+    <text x="20" y="30" fill="#F0FDF9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">
+      3. 503 / 429 自动退避与 Retry-After
+    </text>
+    <rect x="306" y="14" width="114" height="22" rx="11" fill="#6366F1" fill-opacity="0.22" />
+    <circle cx="320" cy="25" r="3.5" fill="#A5B4FC" class="pulse-dot" />
+    <text x="368" y="29" text-anchor="middle" fill="#C7D2FE" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">
+      RetryWaiting
+    </text>
+    <text x="20" y="50" fill="#89ABA7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+      max(ExponentialBackoff, Retry-After) · 自动恢复不丢进度
+    </text>
+
+    <rect x="20" y="68" width="398" height="10" rx="5" fill="#1E2F34" />
+    <rect x="20" y="68" width="374" height="10" rx="5" fill="url(#barIndigo)" class="retry-bar" />
+
+    <g font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">
+      <text x="20" y="102">Attempt #1 → HTTP 503 (Retry-After: 3s)</text>
+      <text x="20" y="120" fill="#A7F3D0">Attempt #2 → HTTP 206 Partial Content → Success ✓</text>
+    </g>
+  </g>
+
+  <!-- Card 4: Priority Queue + Group Progress -->
+  <g transform="translate(492, 244)">
+    <rect width="440" height="142" rx="16" fill="#112226" stroke="#1E3B40" stroke-width="1.2" />
+    <text x="20" y="30" fill="#F0FDF9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">
+      4. 优先级队列 &amp; 分组加权进度
+    </text>
+    <text x="20" y="50" fill="#89ABA7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+      client.groupProgress("demo-pack") · updatePriority()
+    </text>
+
+    <!-- Animated circular group progress -->
+    <g transform="translate(64, 96)">
+      <circle r="32" fill="none" stroke="#1E2F34" stroke-width="7" />
+      <circle r="32" fill="none" stroke="#34D399" stroke-width="7" stroke-linecap="round"
+              transform="rotate(-90)" class="group-ring" />
+      <text x="0" y="4" text-anchor="middle" fill="#F0FDF9" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">
+        GROUP
+      </text>
+    </g>
+
+    <!-- Priority queue items -->
+    <g transform="translate(120, 66)" font-family="-apple-system, sans-serif" font-size="11.5">
+      <rect x="0" y="0" width="300" height="22" rx="6" fill="#162E32" />
+      <text x="10" y="15" fill="#34D399" font-weight="700">P100</text>
+      <text x="52" y="15" fill="#E2E8F0">pack-hd-textures.bin</text>
+      <text x="242" y="15" fill="#34D399" font-weight="600">Running</text>
+
+      <rect x="0" y="27" width="300" height="22" rx="6" fill="#162E32" />
+      <text x="10" y="42" fill="#38BDF8" font-weight="700">P80</text>
+      <text x="52" y="42" fill="#E2E8F0">pack-audio-bank.bin</text>
+      <text x="242" y="42" fill="#38BDF8" font-weight="600">Running</text>
+
+      <rect x="0" y="54" width="300" height="22" rx="6" fill="#14262A" />
+      <text x="10" y="69" fill="#94A3B8" font-weight="700">P40</text>
+      <text x="52" y="69" fill="#CBD5E1">pack-ui-theme.bin</text>
+      <text x="242" y="69" fill="#94A3B8">Queued</text>
+    </g>
+  </g>
+</svg>

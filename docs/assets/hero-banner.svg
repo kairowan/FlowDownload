@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-label="FlowDownload Hero Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071916" />
+      <stop offset="52%" stop-color="#0B332C" />
+      <stop offset="100%" stop-color="#0E4A4B" />
+    </linearGradient>
+    <linearGradient id="wave1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.05" />
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.08" />
+    </linearGradient>
+    <linearGradient id="wave2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.04" />
+      <stop offset="45%" stop-color="#2DD4BF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.06" />
+    </linearGradient>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="960" height="280" rx="22" />
+    </clipPath>
+    <style>
+      .wave-a {
+        stroke-dasharray: 24 14;
+        animation: dashFlow 9s linear infinite;
+      }
+      .wave-b {
+        stroke-dasharray: 16 18;
+        animation: dashFlowRev 12s linear infinite;
+      }
+      .arrow-bob {
+        animation: bob 2.2s ease-in-out infinite;
+      }
+      .pulse-ring {
+        transform-origin: 96px 118px;
+        animation: ringPulse 2.8s ease-out infinite;
+      }
+      .packet-1 { animation: slideX1 4.2s linear infinite; }
+      .packet-2 { animation: slideX2 5.4s linear infinite; }
+      .packet-3 { animation: slideX3 3.6s linear infinite; }
+      .badge-glow { animation: softGlow 3.2s ease-in-out infinite alternate; }
+      @keyframes dashFlow {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -380; }
+      }
+      @keyframes dashFlowRev {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: 340; }
+      }
+      @keyframes bob {
+        0%, 100% { transform: translateY(-2px); }
+        50% { transform: translateY(4px); }
+      }
+      @keyframes ringPulse {
+        0% { transform: scale(0.92); opacity: 0.7; }
+        70% { transform: scale(1.22); opacity: 0; }
+        100% { transform: scale(1.22); opacity: 0; }
+      }
+      @keyframes slideX1 {
+        0% { transform: translateX(0px); opacity: 0; }
+        12% { opacity: 1; }
+        88% { opacity: 1; }
+        100% { transform: translateX(350px); opacity: 0; }
+      }
+      @keyframes slideX2 {
+        0% { transform: translateX(0px); opacity: 0; }
+        15% { opacity: 0.9; }
+        85% { opacity: 0.9; }
+        100% { transform: translateX(310px); opacity: 0; }
+      }
+      @keyframes slideX3 {
+        0% { transform: translateX(0px); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateX(330px); opacity: 0; }
+      }
+      @keyframes softGlow {
+        from { opacity: 0.78; }
+        to { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="960" height="280" rx="22" fill="url(#bg)" />
+
+    <!-- Subtle decorative grid -->
+    <g stroke="#4FD8B9" stroke-opacity="0.06" stroke-width="1">
+      <line x1="0" y1="70" x2="960" y2="70" />
+      <line x1="0" y1="140" x2="960" y2="140" />
+      <line x1="0" y1="210" x2="960" y2="210" />
+      <line x1="240" y1="0" x2="240" y2="280" />
+      <line x1="480" y1="0" x2="480" y2="280" />
+      <line x1="720" y1="0" x2="720" y2="280" />
+    </g>
+
+    <!-- Soft ambient orbs -->
+    <circle cx="810" cy="60" r="130" fill="#10B981" fill-opacity="0.11" />
+    <circle cx="110" cy="240" r="110" fill="#0EA5E9" fill-opacity="0.09" />
+
+    <!-- Animated flowing streams -->
+    <path d="M 480 65 C 580 35, 670 110, 770 72 C 845 45, 905 78, 960 62"
+          fill="none" stroke="url(#wave1)" stroke-width="2.5" class="wave-a" />
+    <path d="M 520 128 C 625 95, 710 165, 815 126 C 880 102, 920 130, 960 118"
+          fill="none" stroke="url(#wave2)" stroke-width="2" class="wave-b" />
+    <path d="M 500 185 C 610 155, 700 218, 805 180 C 875 155, 920 186, 960 174"
+          fill="none" stroke="url(#wave1)" stroke-width="2.5" class="wave-a" />
+
+    <!-- Animated data packets on the right side -->
+    <g filter="url(#glow)">
+      <rect x="570" y="66" width="26" height="6" rx="3" fill="#34D399" class="packet-1" />
+      <rect x="605" y="126" width="18" height="5" rx="2.5" fill="#38BDF8" class="packet-2" />
+      <rect x="585" y="180" width="22" height="6" rx="3" fill="#2DD4BF" class="packet-3" />
+    </g>
+
+    <!-- Brand emblem with animated download pulse -->
+    <circle cx="96" cy="118" r="44" fill="none" stroke="#34D399" stroke-width="2" class="pulse-ring" />
+    <rect x="56" y="78" width="80" height="80" rx="22" fill="url(#logoGrad)" fill-opacity="0.18" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.5" />
+    <g class="arrow-bob" stroke="#A7F3D0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <line x1="96" y1="96" x2="96" y2="128" />
+      <polyline points="82,115 96,130 110,115" />
+    </g>
+    <line x1="78" y1="142" x2="114" y2="142" stroke="#34D399" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- Title & Tagline -->
+    <text x="162" y="114" fill="#F0FDF9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="800" letter-spacing="-0.6">
+      FlowDownload
+    </text>
+    <text x="164" y="147" fill="#A7D8CE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="500">
+      纯 Kotlin · Coroutines + Flow 驱动的现代 Android 下载引擎
+    </text>
+
+    <!-- Feature Pills -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" class="badge-glow">
+      <rect x="56" y="202" width="136" height="32" rx="16" fill="#10B981" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.4" />
+      <text x="124" y="222" text-anchor="middle" fill="#A7F3D0">Range 206 续传</text>
+
+      <rect x="206" y="202" width="138" height="32" rx="16" fill="#0EA5E9" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.4" />
+      <text x="275" y="222" text-anchor="middle" fill="#BAE6FD">多路分片 + 镜像</text>
+
+      <rect x="358" y="202" width="154" height="32" rx="16" fill="#14B8A6" fill-opacity="0.16" stroke="#2DD4BF" stroke-opacity="0.4" />
+      <text x="435" y="222" text-anchor="middle" fill="#99F6E4">SHA-256 &amp; AES-GCM</text>
+
+      <rect x="526" y="202" width="166" height="32" rx="16" fill="#6366F1" fill-opacity="0.18" stroke="#A5B4FC" stroke-opacity="0.4" />
+      <text x="609" y="222" text-anchor="middle" fill="#E0E7FF">In-Process / WorkManager</text>
+
+      <rect x="706" y="202" width="128" height="32" rx="16" fill="#10B981" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.4" />
+      <text x="770" y="222" text-anchor="middle" fill="#A7F3D0">Compose Ready</text>
+    </g>
+
+    <!-- Border -->
+    <rect x="1" y="1" width="958" height="278" rx="21" fill="none" stroke="#34D399" stroke-opacity="0.22" stroke-width="1.5" />
+  </g>
+</svg>
