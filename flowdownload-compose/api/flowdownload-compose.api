@@ -1,0 +1,4 @@
+public final class com/kairowan/flowdownload/compose/DownloadStateKt {
+	public static final fun collectSnapshotAsState (Lcom/kairowan/flowdownload/DownloadTask;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;
+}
+
